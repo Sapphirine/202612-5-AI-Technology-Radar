@@ -422,8 +422,9 @@ def _rank_values(frame):
 
 
 def radar_page(features, predictions, forecasts, metrics):
-    st.subheader("The radar")
-    st.write("Compare the tools with the strongest published growth predictions, then inspect the evidence behind them.")
+    st.subheader("Which packages are forecast to grow over the next eight weeks?")
+    summary = st.container()
+    ranking = st.container()
     backtests = holdout_rows(predictions)
     started = "outcome_period_has_started" in forecasts and forecasts["outcome_period_has_started"].fillna(False).astype(bool).any()
     future_label = "Current projection" if started else "Future forecast"
@@ -431,58 +432,56 @@ def radar_page(features, predictions, forecasts, metrics):
     if not modes:
         st.info("Predictions have not been published yet. Feature coverage is available under Tool details and Data evidence.")
         return
-    mode = st.radio("Prediction view", modes, horizontal=True, label_visibility="collapsed")
-    future = mode == future_label
-    frame = forecasts if future else backtests
-    if not _usable(frame, ["tool_id", "week_start", "model", "prediction"]):
-        st.warning("The published prediction file is missing a tool, origin week, model, or prediction column.")
-        return
-    if future:
-        st.info("Full eight-week outcomes are not yet observed. These projections are separate from historical evaluation.")
-    else:
-        st.warning("Historical backtest · the outcomes shown have already occurred. This is not a live forecast.")
-    controls = st.columns([2, 2, 1])
-    with controls[0]:
-        model = _model_select(frame, metrics, "radar_model")
-    frame = frame[frame["model"].eq(model)].dropna(subset=["week_start"])
-    if frame.empty:
-        st.info("This model has no valid published prediction origins.")
-        return
-    origins = sorted(frame["week_start"].unique(), reverse=True)
-    with controls[1]:
-        origin = st.selectbox("Feature week", origins, format_func=date_label, key="radar_origin_" + str(future))
+    with st.expander("Ranking options"):
+        mode = st.radio("Prediction view", modes, horizontal=True, label_visibility="collapsed")
+        future = mode == future_label
+        frame = forecasts if future else backtests
+        if not _usable(frame, ["tool_id", "week_start", "model", "prediction"]):
+            summary.warning("The published prediction file is missing a tool, origin week, model, or prediction column.")
+            return
+        controls = st.columns([2, 2, 1])
+        with controls[0]:
+            model = _model_select(frame, metrics, "radar_model")
+        frame = frame[frame["model"].eq(model)].dropna(subset=["week_start"])
+        if frame.empty:
+            summary.info("This model has no valid published prediction origins.")
+            return
+        origins = sorted(frame["week_start"].unique(), reverse=True)
+        with controls[1]:
+            origin = st.selectbox("Feature week", origins, format_func=date_label, key="radar_origin_" + str(future))
+        with controls[2]:
+            top_n = st.selectbox("Show", [5, 10, 20, "All"], index=1, key="radar_topn")
     current = frame[frame["week_start"].eq(origin)].copy()
-    with controls[2]:
-        top_n = st.selectbox("Show", [5, 10, 20, "All"], index=1, key="radar_topn")
     current = _numeric(current, ["prediction"]).dropna(subset=["prediction"]).sort_values(
         ["prediction", "tool_id"], ascending=[False, True], kind="mergesort"
     )
     if top_n != "All":
         current = current.head(int(top_n))
     if current.empty:
-        st.info("No finite predictions are available for this origin.")
+        summary.info("No finite predictions are available for this origin.")
         return
     current, value_label = _rank_values(current)
-    if future:
-        if "generated_at" in current and current["generated_at"].notna().any():
-            issued = pd.to_datetime(current["generated_at"], utc=True).max()
-            st.caption("Generated " + issued.strftime("%b %d, %Y at %H:%M UTC") + ". The feature week is the data window, not the issuance date.")
-        if "outcome_period_has_started" in current and current["outcome_period_has_started"].fillna(False).astype(bool).any():
-            st.warning("The target period had already begun when this projection was generated. It was not issued on the earlier feature-week date.")
-    stats = st.columns(3)
-    stats[0].metric("Tools in this view", str(current["tool_id"].nunique()))
-    stats[1].metric("Feature week", pd.Timestamp(origin).strftime("%b %d, %Y"))
-    horizon = current["forecast_horizon_weeks"].dropna().iloc[0] if "forecast_horizon_weeks" in current and current["forecast_horizon_weeks"].notna().any() else None
-    stats[2].metric("Forecast horizon", f"{number(horizon)} weeks" if horizon is not None else "Not reported")
+    status = [mode, model_name(model)]
+    if future and "generated_at" in current:
+        issued = pd.to_datetime(current["generated_at"], utc=True, errors="coerce").max()
+        if pd.notna(issued):
+            status.append("Issued " + issued.strftime("%b %d, %Y at %H:%M UTC"))
     if {"target_window_start", "target_window_end_exclusive"}.issubset(current.columns):
         first = current["target_window_start"].min()
         last = current["target_window_end_exclusive"].max()
         if pd.notna(first) and pd.notna(last):
-            st.caption("Target window: " + date_label(first) + " – " + date_label(last - pd.Timedelta(days=1)) + ".")
-    _bar_chart(current, "display_prediction", value_label,
-               secondary="display_actual" if not future and "display_actual" in current else None)
-    st.caption("Source: published future-forecast artifact." if future else "Source: predictions.parquet · held-out historical predictions.")
-    _target_caption(metrics)
+            status.append("Covers " + date_label(first) + " – " + date_label(last - pd.Timedelta(days=1)))
+    summary.caption(" · ".join(status))
+    if future and "outcome_period_has_started" in current and current["outcome_period_has_started"].fillna(False).astype(bool).any():
+        summary.warning("The target period had already begun when this projection was issued.")
+    if not future:
+        summary.info("Historical backtest. The chart compares predictions with outcomes that have already occurred.")
+    with ranking:
+        _bar_chart(current, "display_prediction", value_label,
+                   secondary="display_actual" if not future and "display_actual" in current else None)
+    with st.expander("How to read this ranking"):
+        st.caption("Feature week: " + date_label(origin) + ". The feature week identifies the input window.")
+        _target_caption(metrics)
     columns = [name for name in ["tool_id", "week_start", "display_prediction", "display_actual", "baseline_median_downloads",
                                 "predicted_median_downloads", "observed_future_median_downloads", "target_sustained",
                                 "feature_cutoff", "train_cutoff"] if name in current]
@@ -556,8 +555,10 @@ def tool_page(features, predictions, metrics):
 
 
 def evaluation_page(predictions, metrics, ablations):
-    st.subheader("Do release events improve the download-history baseline?")
-    st.write("Compare the published baselines and source ablations on the same evaluation period.")
+    st.subheader("How do the published dashboard models compare?")
+    st.write("These charts compare dashboard models on the selected evaluation period.")
+    st.caption("The final presentation reports CatBoost + request mix from a separate exploratory "
+               "backtest. Its 0.104 MAE and 77.6% Precision@5 describe that study.")
     frame = metric_rows(metrics)
     if not _usable(frame, ["model"]):
         st.info("Evaluation metrics have not been published yet.")
@@ -569,7 +570,7 @@ def evaluation_page(predictions, metrics, ablations):
             split = st.selectbox("Evaluation period", splits, index=splits.index(default))
             frame = frame[frame["split"].eq(split)].copy()
     frame["Model"] = frame["model"].map(model_name)
-    st.caption("Source: metrics.json · published evaluation results.")
+    st.caption("Source: metrics.json · dashboard model evaluation.")
     options = sorted(frame["model"].dropna().astype(str).unique())
     if options:
         selected = _published_best(metrics)
@@ -856,10 +857,6 @@ def main():
     st.write("Can download history and release activity help forecast sustained package-download growth?")
     if not ready:
         st.warning("Source-quality correction pending. GH Archive has documented capture gaps; the previous GitHub-based model results and its reported 29% improvement are superseded and are not validated primary findings. Rankings and evaluation remain hidden until a corrected snapshot passes source, model, and Spark checks.")
-    else:
-        st.caption("Primary models use download history, release events and an age control. GitHub archive counts and unreviewed research candidates are excluded.")
-        st.warning("Post-audit corrective sensitivity study: the 2026 outcomes had already been examined before this correction. These results are not an untouched confirmatory test.")
-    st.markdown('<div class="hero-rule"></div>', unsafe_allow_html=True)
     if not artifacts:
         st.info("The study snapshot has not been published yet. This dashboard will show the saved results when publication completes.")
         with st.expander("Expected publication location"):
@@ -875,6 +872,10 @@ def main():
         evaluation_page(predictions, metrics, artifacts.get("source_ablation_metrics.json", {}) if ready else {})
     else:
         evidence_page(features, predictions, metrics, status, quality, root, errors)
+    if ready:
+        with st.expander("Study scope"):
+            st.caption("Primary models use download history, release events and an age control.")
+            st.caption("Historical 2026 evaluation is exploratory because these outcomes had previously been examined.")
 
 
 if __name__ == "__main__":
