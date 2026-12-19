@@ -1,10 +1,14 @@
 # Study code
 
+For the final experiments, see the [eight-model benchmark and held-out tools](complex_modeling/README.md) and the [older-history study](older_history/README.md). Each includes the inputs, predictions and code needed for offline reproduction.
+
+## Primary pipeline on c0
+
 This folder contains the weekly dataset builder, chronological model study, plotting and validated snapshot publisher. Runtime data lives on c0 under `~/6893/data/study/`; it is not the repository database.
 
 Run `~/6893/study/run_study.sh --wait-for-core` on c0 to require full thirty-tool source coverage, train/evaluate the frozen models, produce figures, run the actual Spark weekly correctness comparison, and atomically publish a new snapshot. Failures preserve the previous published snapshot. Research candidate collection may continue independently and does not enable historical research predictors.
 
-See the [study guide](../study_guide.md) for target timing, limitations and private dashboard access. `protocol_frozen.json` records the analysis choices and source hashes before actual model results were examined. `requirements-study.lock.txt` records the resolved c0 environment.
+See the [study guide](../study_guide.md) for target timing, limitations and dashboard access. `protocol_frozen.json` records the analysis choices and source hashes before actual model results were examined. `requirements-study.lock.txt` records the resolved c0 environment.
 
 Checks on c0:
 

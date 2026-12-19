@@ -1,0 +1,7 @@
+# Serving only. No collectors, fitting runtime or provider credentials.
+streamlit==1.66.1
+pandas==3.1.0
+numpy==2.4.6
+pyarrow==26.0.0
+duckdb==2.0.0
+plotly==7.1.0

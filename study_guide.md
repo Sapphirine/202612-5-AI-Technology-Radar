@@ -1,18 +1,10 @@
 # Running the AI Technology Radar study
 
-The frozen cohort contains thirty AI Python distributions and their matched GitHub repositories. The pipeline reconstructs weekly artifact requests, retained captured GitHub events and visible release activity from 2023 through completed available dates in 2026. The corrected primary analysis uses PyPI downloads, release counts and tool-age controls. GitHub captures and current arXiv candidates remain supplementary or quarantined as described below.
+## Report results and dashboard
 
-## Private dashboard
+Use the [November 15 benchmark](study/complex_modeling/README.md) to reproduce Table 5, CatBoost and held-out-library results. The [older-history study](study/older_history/README.md) tests whether earlier records help. Both include inputs for offline reproduction. The sections below describe the November 3 reference study and its separate publication workflow.
 
-Connect from your computer using the shared project key:
-
-```sh
-ssh -i ~/.ssh/6893.key -N -L 8501:127.0.0.1:8501 ubuntu@129.159.41.246
-```
-
-Then open [the dashboard](http://localhost:8501). Keep the SSH command running. Spark's existing tunnels and connection instructions remain in `connection_guide.md`.
-
-The dashboard reads a published snapshot. It does not fetch sources, run paid queries or fit models when a teammate changes a control. Snapshot publication updates `~/6893/data/study/latest` atomically so the UI sees a complete dataset/model run.
+The [public website](https://6893.imfinethanku.me/) runs on c2. The [offline dashboard](dashboard/README.md) reads a saved release with the same seven views. Controls read verified files without contacting providers or retraining models. The [publication coordinator](radar/README.md) on c0 validates results before [delivery to c2](web_deploy/README.md).
 
 ## Target and evaluation
 
@@ -37,7 +29,7 @@ Public direct GitHub sources are collected separately as supplementary evidence.
 
 Expected missingness is explicit: pre-artifact days and partial first weeks stay missing; rolling and lagged features need their stated warmup; labels require all eight outcome weeks and the availability lag. These differ from unexpected source gaps. In the corrected snapshot, the 64 daily and 10 weekly missing values in each primary count series are explained by PEFT and LlamaIndex first-artifact dates. There are no unexpected primary-source gaps.
 
-## Reproduce on c0
+## Reproduce the primary study on c0
 
 Use `~/6893/.venv-duckdb/bin/python` for the study. The deployment freezes its resolved dependencies separately from the original collector lock file.
 
@@ -51,7 +43,7 @@ Collection continues through the existing 15-minute dispatcher. A one-time study
 
 Raw responses and runtime databases remain on c0 and are ignored by Git. Keep private keys and Google service-account credentials outside the repository.
 
-## Published corrective study
+## November 3 reference results
 
 Snapshot `20261103T012521Z-7fe27982` was published with `as_of = 2026-11-03T01:25:21.455306Z` (November 2 in New York). It contains 30 tools, 42,060 daily rows through November 2 UTC, 6,000 complete Monday–Sunday feature rows through October 26–November 1, and 5,480 mature download labels. The 2026 evaluation covers feature weeks January 5–August 17: 990 predictions per model across 33 origins. Later labels are not mature. These grid and label counts do not certify GitHub capture validity.
 

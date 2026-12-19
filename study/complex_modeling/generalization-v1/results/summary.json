@@ -1,0 +1,56 @@
+{
+  "completed_fits": 240,
+  "models": 4,
+  "rows_each": 2550,
+  "eval2026_rows_each": 990,
+  "heldout_groups": {
+    "group_1": [
+      "onnxruntime",
+      "lightgbm",
+      "wandb",
+      "catboost",
+      "sentence-transformers"
+    ],
+    "group_2": [
+      "gensim",
+      "flax",
+      "pytorch-lightning",
+      "bentoml",
+      "keras"
+    ],
+    "group_3": [
+      "datasets",
+      "transformers",
+      "dvc",
+      "mlflow",
+      "peft"
+    ],
+    "group_4": [
+      "llama-index",
+      "shap",
+      "optuna",
+      "scikit-learn",
+      "ray"
+    ],
+    "group_5": [
+      "diffusers",
+      "tensorflow",
+      "onnx",
+      "spacy",
+      "xgboost"
+    ],
+    "group_6": [
+      "jax",
+      "pytorch",
+      "accelerate",
+      "trl",
+      "langchain"
+    ]
+  },
+  "warnings": 0,
+  "cpu_seconds": 155.27641724000017,
+  "wall_fit_seconds": 155.13141946843825,
+  "post_selection_diagnostic": true,
+  "no_new_selection": true,
+  "model_promoted": false
+}

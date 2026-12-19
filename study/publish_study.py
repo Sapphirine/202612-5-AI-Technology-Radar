@@ -22,9 +22,10 @@ import uuid
 
 import numpy as np
 import pandas as pd
+from query_budget import ledger_budget_report,budget_status
 
 
-ROOT=Path.home()/'6893'
+ROOT=Path(__file__).resolve().parents[1]
 SCRIPTS=Path(__file__).resolve().parent
 ALLOWED_STATES={'done','split','reused','superseded'}
 UI_MODEL_FILES=('predictions.parquet','latest_forecasts.parquet','future_predictions.parquet',
@@ -47,6 +48,12 @@ def utc(value=None):
     stamp=pd.Timestamp(value or datetime.now(timezone.utc))
     if pd.isna(stamp):raise ValueError('Missing UTC timestamp')
     return stamp.tz_localize('UTC') if stamp.tzinfo is None else stamp.tz_convert('UTC')
+
+
+def publication_asof(requested_asof,completed_primary_only):
+    # Primary data endpoints are exclusive UTC dates. Preserve the original
+    # request timestamp separately and keep the unbounded mode unchanged.
+    return requested_asof.normalize() if completed_primary_only else requested_asof
 
 
 def encode(value):
@@ -107,27 +114,68 @@ def load_backfill():
     return backfill
 
 
-def core_ready(status,plan_sha,asof):
+def completed_primary_coverage(data,registry,asof,deadline=None):
+    """Inspect completed compatible PyPI windows, never pending refreshes.
+
+    This is a readiness proof about retained query windows. Independent raw
+    checks and complete tool/day arithmetic remain mandatory before publication.
+    """
+    from build_weekly import select_snapshots
+    b=load_backfill();tools={tool['tool_id']:tool for tool in registry['tools']}
+    with file_lock(data/'.pilot-collection.lock',deadline=deadline,wait=True):
+        with b.connect(read_only=True,data_dir=data) as con:
+            cursor=con.execute("SELECT job_id,plan_sha,source,tool_id,start_date,end_date,updated_at FROM backfill.jobs WHERE state='done' AND source='pypi'")
+            columns=[col[0] for col in cursor.description]
+            jobs=[dict(zip(columns,row)) for row in cursor.fetchall()]
+    registries={}
+    for plan in {job['plan_sha'] for job in jobs}:
+        path=data/'raw/backfill/registries'/plan/'tools.json'
+        registries[plan]={tool['tool_id']:tool for tool in read_json(path)['tools']} if path.is_file() else {}
+    coverage,_,eligible=select_snapshots(jobs,tools,registries)
+    start=utc('2023-01-01').date();end=asof.date()
+    dates={value.date() for value in pd.date_range(start,end-timedelta(days=1))}
+    missing={tid:sorted(dates-coverage['pypi'][tid]) for tid in tools}
+    first_missing=min([values[0] for values in missing.values() if values],default=end)
+    return {'source':'pypi','start_date':str(start),'requested_end_exclusive':str(end),
+        'complete':all(not values for values in missing.values()),
+        'contiguous_end_exclusive':str(first_missing),'tools':len(tools),
+        'missing_days_by_tool':{tid:len(values) for tid,values in missing.items()},
+        'first_missing_day_by_tool':{tid:str(values[0]) if values else None for tid,values in missing.items()},
+        'completed_job_windows':[{'job_id':job['job_id'],'plan_sha':job['plan_sha'],
+            'start_date':str(job['start_date']),'end_exclusive':str(job['end_date'])}
+            for job in jobs if job['job_id'] in eligible],
+        'meaning':'Completed compatible query-window coverage only; raw hashes and primary counts must separately pass. Pending overlapping refreshes do not erase completed responses.'}
+
+
+def core_ready(status,plan_sha,asof,primary_coverage=None):
     reasons=[]
     if status.get('plan_sha256')!=plan_sha:reasons.append('collector plan differs from frozen cohort')
     if status.get('tool_count')!=30:reasons.append('collector cohort is not thirty tools')
     try:
         if utc(status['history_end_exclusive']).date()<asof.date():reasons.append('history endpoint is behind the study date')
     except (KeyError,ValueError,TypeError):reasons.append('missing valid history endpoint')
-    for source in ('pypi','gharchive'):
+    # GH Archive is excluded by capture_quality_v1 and cannot gate primary data.
+    for source in ('pypi',):
         states=[row for row in status.get('states',[]) if row.get('source')==source and int(row.get('jobs',0))>0]
         if not states:reasons.append(source+' jobs absent')
+        elif primary_coverage is not None:
+            if (primary_coverage.get('source')!='pypi' or primary_coverage.get('tools')!=30
+                    or primary_coverage.get('requested_end_exclusive')!=str(asof.date())
+                    or primary_coverage.get('complete') is not True):
+                reasons.append('pypi completed query windows do not cover the requested snapshot')
         elif any(row.get('state') not in ALLOWED_STATES for row in states):reasons.append(source+' still has unfinished jobs')
     return not reasons,reasons
 
 
-def wait_for_core(data,plan_sha,asof,deadline,wait,poll_seconds):
+def wait_for_core(data,plan_sha,asof,deadline,wait,poll_seconds,registry=None):
     previous=None
     while True:
         try:status=read_json(data/'backfill-status.json')
         except (OSError,ValueError) as error:status={};reason=[type(error).__name__+': '+str(error)]
-        else:_,reason=core_ready(status,plan_sha,asof)
-        ready,_=core_ready(status,plan_sha,asof)
+        primary_coverage=completed_primary_coverage(data,registry,asof,deadline) if registry is not None else None
+        _,reason=core_ready(status,plan_sha,asof,primary_coverage)
+        ready,_=core_ready(status,plan_sha,asof,primary_coverage)
+        if primary_coverage is not None:status['primary_query_window_coverage']=primary_coverage
         if ready:return status
         signature=encode({'reasons':reason,'states':status.get('states',[])})
         if signature!=previous:
@@ -215,8 +263,10 @@ def validate_coverage(run,registry,asof):
         before=max(0,min(expected_days,(first_date-expected_start).days));expected_downloads=expected_days-before
         frame=daily[daily.tool_id==tid]
         if int(row.get('expected_days',-1))!=expected_days or len(frame)!=expected_days:reasons.append(tid+': calendar coverage differs')
-        if int(row.get('github_days',-1))!=expected_days or int(frame.observed_gh_event_count.notna().sum())!=expected_days:
-            reasons.append(tid+': archived GitHub response coverage is incomplete; this checks retrieval only')
+        # Missing excluded GH diagnostics stay NULL and visible in coverage;
+        # they cannot prevent publication of independently validated demand.
+        if int(row.get('github_days',-1))!=int(frame.observed_gh_event_count.notna().sum()):
+            raise ValueError(tid+': archived GitHub retrieval accounting differs')
         if int(row.get('download_days',-1))!=expected_downloads or int(frame.dl_downloads.notna().sum())!=expected_downloads:
             reasons.append(tid+': PyPI daily coverage is incomplete')
         if int(frame.release_count.notna().sum())!=expected_downloads:reasons.append(tid+': release metadata history is incomplete')
@@ -342,14 +392,29 @@ def validate_models(run,asof):
 
 
 def validate_spark(run,expected_master):
+    from distributed_weekly_check import (PROFILE,EXPECTED_IPS,PARTITIONS,load_prepared,
+        validate_placement,record,core)
     report=read_json(run/'spark_validation.json')
     if report.get('ok') is not True or report.get('status')!='matched' or report.get('mismatch_rows')!=0:
         raise ValueError('Spark weekly correctness validation did not match')
     if not report.get('application_id') or report.get('master')!=expected_master or report.get('spark_stop_error'):
         raise ValueError('Spark did not finish successfully on the expected standalone master')
-    driver=report.get('cpu_resources',{}).get('driver_host')
-    if not driver or set(report.get('executor_hosts',[]))!={driver}:
-        raise ValueError('Spark placement does not match the c0-only local-input policy')
+    validate_placement(report)
+    rows,reference,receipt=load_prepared(run)
+    expected={str(i):{'rows':len(rows[len(rows)*i//PARTITIONS:len(rows)*(i+1)//PARTITIONS]),
+        'input_sha256':core.canonical_digest(rows[len(rows)*i//PARTITIONS:len(rows)*(i+1)//PARTITIONS])} for i in range(PARTITIONS)}
+    if report.get('expected_partitions')!=expected or report.get('daily_rows')!=len(rows) or report.get('reference_rows')!=len(reference):
+        raise ValueError('Spark placement proof is not bound to the prepared real inputs')
+    if report.get('spark_weekly_rows')!=len(reference) or report.get('duplicate_daily_excess_rows')!=0:
+        raise ValueError('Distributed weekly row accounting differs')
+    if report.get('prepared_inputs')!=record(run/'spark_distributed_inputs.json') or report.get('prepared_manifest')!=record(run/'spark_distributed_inputs.manifest.json'):
+        raise ValueError('Spark prepared-input receipts differ')
+    if (report.get('code_sha256',{}).get('core')!=sha256(SCRIPTS/'distributed_weekly_core.py')
+            or report.get('code_sha256',{}).get('driver')!=sha256(SCRIPTS/'distributed_weekly_check.py')):
+        raise ValueError('Distributed Spark implementation changed')
+    if any(report.get('metric_checks',{}).get(m,{}).get('value_or_null_mismatches')!=0
+            or report.get('metric_checks',{}).get(m,{}).get('null_coverage_mismatches')!=0 for m in ('dl_downloads','observed_gh_event_count','release_count')):
+        raise ValueError('Distributed Spark metric/NULL comparison differs')
     for name,path in [('daily',run/'daily_normalized.parquet'),('reference',run/'weekly_reference.csv')]:
         if report.get('inputs',{}).get(name,{}).get('sha256')!=sha256(path):raise ValueError('Spark compared different '+name+' input')
     return report
@@ -393,21 +458,34 @@ def publish(args):
     config['tool_count']=30
     study_root=(args.study_root or data/'study').expanduser().resolve();study_root.mkdir(parents=True,exist_ok=True)
     minimum=max(15,float(config.get('minimum_free_GiB',15)))
-    guard_space(data,minimum);asof=utc(args.as_of);deadline=time.monotonic()+args.wait_timeout_seconds
+    guard_space(data,minimum);requested_asof=utc(args.as_of);asof=publication_asof(requested_asof,getattr(args,'completed_primary_only',False));deadline=time.monotonic()+args.wait_timeout_seconds
     b=load_backfill();plan_sha=hashlib.sha256(b.FORMAT_VERSION.encode()+b'\0'+b.encode(registry).encode()).hexdigest()
     env=os.environ.copy();env.update(OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',MKL_NUM_THREADS='2',NUMEXPR_NUM_THREADS='2')
     run=None
     with file_lock(study_root/'.publish.lock'):
         supersedes=previous_snapshot(study_root)
+        endpoint_proof=None
+        if getattr(args,'completed_primary_only',False):
+            endpoint_proof=completed_primary_coverage(data,registry,asof,deadline)
+            if not endpoint_proof['complete']:
+                asof=utc(endpoint_proof['contiguous_end_exclusive'])
+                if asof<=utc('2023-01-02'):raise NotReady('No complete retained primary history is available')
+                if supersedes:
+                    previous=read_json(study_root/supersedes['path']/'study_manifest.json')
+                    if asof<utc(previous['as_of']):raise NotReady('Completed primary endpoint would move behind the validated snapshot')
+                print(encode({'phase':'bounded_primary_endpoint','requested_as_of':requested_asof,
+                    'as_of':asof,'uncollected_dates_remain_excluded':True}),flush=True)
         identifier=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:8]
         run=study_root/'runs'/identifier;run.mkdir(parents=True,exist_ok=False)
         try:
-            write_json(run/'publication_state.json',{'state':'preparing','snapshot_id':identifier,'as_of':asof})
+            write_json(run/'publication_state.json',{'state':'preparing','snapshot_id':identifier,'as_of':asof,'requested_as_of':requested_asof})
+            if endpoint_proof is not None:write_json(run/'primary_endpoint_proof.json',endpoint_proof)
             shutil.copyfile(registry_path,run/'tools.study.json')
-            collection=wait_for_core(data,plan_sha,asof,deadline,args.wait_for_core,args.poll_seconds)
+            collection=wait_for_core(data,plan_sha,asof,deadline,args.wait_for_core,args.poll_seconds,registry)
             remaining_requests=40
             while True:
                 collection,remaining_requests=finish_due_releases(b,data,config,registry,plan_sha,deadline,minimum,remaining_requests)
+                collection['primary_query_window_coverage']=completed_primary_coverage(data,registry,asof,deadline)
                 write_json(run/'collection_status.json',collection)
                 guard_space(data,minimum)
                 run_command([sys.executable,str(SCRIPTS/'build_weekly.py'),'--data-dir',str(data),'--registry',str(run/'tools.study.json'),'--output',str(run),'--as-of',asof.isoformat()],run/'logs/features.log',1200,env)
@@ -419,7 +497,7 @@ def publish(args):
                     if not args.wait_for_core or time.monotonic()+180>=deadline:raise
                     print(encode({'phase':'waiting_for_coverage','reason':str(error),'release_requests_remaining':remaining_requests}),flush=True)
                     time.sleep(min(180,max(0,deadline-time.monotonic())))
-                    collection=wait_for_core(data,plan_sha,asof,deadline,True,args.poll_seconds)
+                    collection=wait_for_core(data,plan_sha,asof,deadline,True,args.poll_seconds,registry)
             guard_space(data,minimum)
             run_command([sys.executable,str(SCRIPTS/'model_study.py'),'--input',str(run/'weekly_features.parquet'),'--output-dir',str(run/'model_results'),'--as-of',asof.isoformat(),'--n-jobs','2','--boosted-model',args.boosted_model],run/'logs/models.log',1800,env)
             metrics,model_manifest=validate_models(run,asof)
@@ -434,33 +512,45 @@ def publish(args):
                 write_json(run/'publication_state.json',{'state':'test_only_unpublished','snapshot_id':identifier,'reason':'Spark validation explicitly skipped'})
                 print(encode({'status':'test_only_unpublished','run':str(run),'latest_unchanged':True}),flush=True)
                 return 0
-            wrapper=shutil.which('6893-spark-submit')
-            if not wrapper:raise FileNotFoundError('6893-spark-submit is not installed on PATH')
-            run_command([wrapper,str(SCRIPTS/'spark_weekly_check.py'),'--data-dir',str(run),'--output',str(run/'spark_validation.json')],run/'logs/spark.log',1200,env)
+            wrapper=shutil.which('6893-spark-verify')
+            if not wrapper:raise FileNotFoundError('The mandatory production 6893-spark-verify wrapper is not installed')
+            run_command([sys.executable,str(SCRIPTS/'distributed_weekly_check.py'),'--prepare','--data-dir',str(run)],run/'logs/spark-prepare.log',60,env)
+            run_command([wrapper,str(SCRIPTS/'distributed_weekly_check.py'),'--data-dir',str(run),'--output',str(run/'spark_validation.json')],run/'logs/spark.log',600,env)
             spark=validate_spark(run,args.spark_master)
             verify_files(run,status['files']);verify_files(run/'model_results',model_manifest['files'])
             validate_source_quality(run,asof)
-            reserved=int(status['budget_reserved_bytes']);limit=int(config['max_total_query_bytes'])
-            if reserved>limit:raise ValueError('Cumulative query ledger exceeds its configured cap')
+            # Recheck current retained proof under the same collector lock.
+            # A build's cached summary cannot grant a sandbox exemption.
+            with file_lock(data/'.pilot-collection.lock',deadline=deadline,wait=True):
+                with b.connect(read_only=True,data_dir=data) as con:
+                    publication_budget=ledger_budget_report(data,config,con)
+            status.update(budget_status(publication_budget))
+            write_json(run/'query_budget_evidence.json',publication_budget)
+            status['files']['query_budget_evidence.json']=sha256(run/'query_budget_evidence.json')
+            reserved=publication_budget['reserved_and_known_billed_bytes'];limit=int(config['max_total_query_bytes'])
             status.update(snapshot_id=identifier,published_at=utc().isoformat(),publication_status='validated_primary',
                 primary_analysis_ready=True,profile='validated_primary',analysis_type='post_audit_corrective_sensitivity',
                 previously_examined_2026=True,excluded_feature_groups=['gh','research'],
-                retrieval_validation={'status':'passed','meaning':'Requested source responses and normalized panel coverage; not a claim of complete platform activity.'},
+                requested_as_of=requested_asof.isoformat(),
+                retrieval_validation={'status':'passed_for_enabled_primary_sources','enabled_sources':['pypi','pypi_releases'],
+                    'meaning':'Complete enabled-primary tool/day coverage within the recorded bounded endpoint; excluded-source diagnostics and later dates may remain incomplete.'},
                 source_validation={'status':'passed_for_enabled_primary_sources','report':'data_quality.json','sha256':sha256(run/'data_quality.json'),'enabled_sources':['pypi','pypi_releases'],'excluded_sources':['gharchive','arxiv']},
                 analysis_readiness={'status':'validated_primary','enabled_sources':['pypi','pypi_releases'],'gharchive':'capture_limited_excluded','arxiv':'quarantined_excluded','spark_correctness':'passed'},
                 supersedes=supersedes,
                 canonical_source_coverage=status['raw_source_coverage'],source_coverage=status['raw_source_coverage'],
                 cohort=[{key:tool.get(key) for key in ['tool_id','name','pypi_package','github_repo','category','research_ambiguous']} for tool in registry['tools']],
                 collection_states=collection.get('states',[]),collection_status_as_of=collection.get('updated_at'),
-                model_selection=metrics['selection'],spark_validation={'ok':True,'application_id':spark['application_id'],'master':spark['master'],'executor_hosts':spark['executor_hosts'],'mismatch_rows':0},
-                budget={'limit_usd':config['query_budget_usd'],'reserved_and_known_billed_bytes':reserved,'conservative_query_cost_usd':status['conservative_query_cost_usd'],'scan_byte_cap':limit,'is_invoice':False,'meaning':'Known saved-job billed bytes plus worst-case outstanding reservations; excludes unrelated project charges; not a billing invoice'},
+                model_selection=metrics['selection'],spark_validation={'ok':True,'application_id':spark['application_id'],'master':spark['master'],
+                    'placement_profile':spark['placement_profile'],'executor_hosts':spark['executor_hosts'],
+                    'executor_ips':spark['executor_ips'],'mismatch_rows':0},
+                budget={**publication_budget,'conservative_query_cost_usd':status['conservative_query_cost_usd'],'scan_byte_cap':limit,'evidence':'query_budget_evidence.json','sha256':status['files']['query_budget_evidence.json'],'is_invoice':False,'meaning':'All ledger rows retained. Only provider-verified billing-disabled sandbox reservations leave the unchanged paid/unknown cap. Not a billing invoice'},
                 limitations=[status['source_vintage'],status['download_proxy'],status['download_measurement_break'],
                     'The frozen, present-day thirty-tool cohort is conditional and subject to selection/survivorship bias; results do not establish performance on unseen tools.',
                     'Research text matches remain candidates requiring relevance and version-availability review; historical research predictors are disabled. Research collection may continue after this snapshot.',
                     'Historical dependency features are not enabled without verified date-aligned snapshots.',
                     'GH Archive is capture-limited. All GitHub predictors are excluded from the primary study, including earlier periods without independently established capture completeness. Archived zero counts do not establish inactivity.',
                     'The previous GitHub-based performance claim is superseded. This corrective run uses already-examined 2026 outcomes and is a sensitivity analysis, not an untouched confirmatory test.',
-                    'Spark validates actual c0 execution and weekly totals; this is not a multi-host speedup benchmark.',
+                    'Spark validates real bounded weekly aggregation on c0, c1 and c2; this is not a multi-host speedup benchmark.',
                     'Latest forecasts are generated at this snapshot time; some outcome windows may already have started. See the recorded window dates.'])
             status['research_provenance']={'historical_features_enabled':False,'status':'candidate_metadata_only','collection_states':[row for row in collection.get('states',[]) if row.get('source')=='arxiv'],'source_evidence':'research_candidates.csv plus retained raw/backfill manifests; candidate matches are not validated library citations'}
             write_json(run/'study_status.json',status)
@@ -490,6 +580,8 @@ def main():
     parser.add_argument('--registry',type=Path)
     parser.add_argument('--study-root',type=Path)
     parser.add_argument('--as-of',help='Frozen UTC feature/evaluation endpoint; defaults to launch time')
+    parser.add_argument('--completed-primary-only',action='store_true',
+        help='Bound the snapshot to contiguous retained PyPI query coverage; later dates remain explicitly uncollected')
     parser.add_argument('--wait-for-core',action='store_true')
     parser.add_argument('--wait-timeout-seconds',type=int,default=5400)
     parser.add_argument('--poll-seconds',type=int,default=20)

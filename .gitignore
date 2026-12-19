@@ -21,3 +21,9 @@ __pycache__/
 /report/
 /project_rubric.md
 /study/report_study.py
+
+# Local workspaces and test output
+.venv/
+.pytest_cache/
+.DS_Store
+catboost_info/

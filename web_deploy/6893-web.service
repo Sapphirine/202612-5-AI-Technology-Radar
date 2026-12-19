@@ -1,0 +1,34 @@
+[Unit]
+Description=EECS6893 dashboard on dedicated c2 web node
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/var/lib/6893-web/current/mirror_manifest.json
+
+[Service]
+Type=simple
+User=radar-web
+Group=radar-web
+WorkingDirectory=/opt/6893-web/app/dashboard
+Environment=RADAR_WEB_ROOT=/var/lib/6893-web/current
+Environment=RADAR_WEB_STATUS_PATH=/var/lib/6893-web/sync_status.json
+Environment=PYTHONPATH=/opt/6893-web/app
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=OMP_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=ARROW_NUM_THREADS=1
+ExecStart=/opt/6893-web/venv/bin/python -m streamlit run /opt/6893-web/app/dashboard/app.py --server.address=127.0.0.1 --server.port=8501 --server.fileWatcherType=none --server.headless=true --server.disconnectedSessionTTL=30 --browser.gatherUsageStats=false
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+MemoryHigh=650M
+MemoryMax=700M
+MemorySwapMax=256M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/6893-web
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

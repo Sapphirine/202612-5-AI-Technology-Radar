@@ -1,0 +1,7 @@
+# Offline research, demo and regression tests. Production services have
+# separate environments. See dashboard/README.md for a smaller web install.
+-r web_deploy/requirements-web.txt
+-r study/complex_modeling/requirements.txt
+jsonschema==4.26.0
+pytz==2026.6
+requests==2.34.2

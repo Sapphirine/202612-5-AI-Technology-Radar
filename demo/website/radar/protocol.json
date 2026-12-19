@@ -1,0 +1,30 @@
+{
+  "profile": "exploratory_composition_v1",
+  "target": {
+    "formula": "ln(1 + F_i,t) - ln(1 + B_i,t)",
+    "unit": "natural_log_change_in_one_plus_median_weekly_downloads",
+    "baseline_window": "median artifact downloads in feature weeks t-7 through t",
+    "outcome_window": "median artifact downloads in eight full weeks t+2 through t+9",
+    "feature_cutoff": "feature week Monday plus 9 days",
+    "outcome_gap_weeks": 1,
+    "forecast_horizon_weeks": 8,
+    "target_window_start": "feature week Monday plus 14 days",
+    "target_window_end_exclusive": "feature week Monday plus 70 days",
+    "minimum_label_available_at": "target window end plus 2 days",
+    "sustained_label": "at least six outcome weeks exceed 1.10 times B_i,t",
+    "precision_at_5_definition": "For each week with at least five eligible tools, rank predicted growth descending and average target_sustained among the first five; then average across weeks. Ties use tool_id ascending. This is not top-five overlap.",
+    "spearman_definition": "Median of defined cross-sectional weekly Spearman correlations. A constant prediction or target has undefined correlation, not zero.",
+    "relative_change_note": "expm1(prediction_log_growth) is the change in 1+median downloads. Use predicted_median_downloads / baseline_median_downloads - 1 for an exact download percentage only when the baseline is positive.",
+    "forecast_timing_note": "Latest forecasts are generated now from the latest eligible feature week. Their training cutoff is the actual as-of time. Check target-window bounds and outcome_period_has_started rather than treating them as backdated forecasts."
+  },
+  "seed": 6893,
+  "selection": "Fixed histgb_composition from predeclared2025 comparison; no new selection",
+  "historical_2026": "Previously examined; exploratory retrospective sensitivity",
+  "historical_refit": "First eligible origin feature cutoff per origin month; >=52 mature training weeks",
+  "live_refit": "Same origin-month cutoff; cache invalidates on changed mature training values",
+  "primary_preprocessing": "Frozen median imputation with indicators; expanded fields have no indicators",
+  "composition": "Known-only entropy/top shares; reported fraction>=0.5; recent-version release coverage>=0.95",
+  "availability": "Additional historical public availability not certified; counts are artifact requests, not people",
+  "code_sha256": "15476061609b6b29607a0246466db4014071cab380bd2e659c588669e52364c7",
+  "study_code_sha256": "f541b51bd7fa81412d1a0871fc2808ea5e13161ee8ae761c99514a327be5c3ef"
+}

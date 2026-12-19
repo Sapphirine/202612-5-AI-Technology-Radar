@@ -1,0 +1,12 @@
+{
+  "frozen_at": "2026-11-15T17:56:53.734774+00:00",
+  "parent_approved": true,
+  "before_any_benchmark_fit": true,
+  "scientific_selection_unchanged": "all3views+fixedmedians+exactHistGBreference,matured2025MAEonly",
+  "public_serving_pool": "history17/mix35 only+exactHistGBreference. Same2025metric andno2026selection.",
+  "public_status": "optionalMethodsLabnative-vintageonly",
+  "validated_primary_default_changed": false,
+  "research_context_live_primary_eligible": false,
+  "native_panel_refit": "ParentownsNovembersnapshot. Noautorefitorproductionpublicationbythisworker.",
+  "factory": "estimator_factory.build_estimator; train-onlysameimputation,scaling,columnorder andphysicalpredictionfloor"
+}

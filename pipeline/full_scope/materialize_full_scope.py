@@ -4,7 +4,8 @@
 Read-only plan by default. --execute builds a rich-download version when its
 completed receipts change and either the frozen history is covered or six hours
 have elapsed since the previous partial build. Changed-source spines publish at
-most hourly. Every publication uses a new immutable directory and atomic symlink.
+most hourly. Full GitHub overlays coalesce to one per24h with valid prior output,
+while raw collectors continue unchanged. Every publication uses a new immutable directory and atomic symlink.
 """
 import argparse
 from datetime import date, datetime, timedelta, timezone
@@ -21,6 +22,7 @@ import uuid
 UTC=timezone.utc
 RICH_BUILD_TIMEOUT_SECONDS=7200
 MATERIALIZE_MAXIMUM_RUNTIME_SECONDS=8100
+GITHUB_OVERLAY_INTERVAL=timedelta(hours=24)
 
 
 def read(path):return json.loads(Path(path).read_text()) if Path(path).is_file() else {}
@@ -128,7 +130,72 @@ def github_overlay_recipe(project,state,now):
         'code':{n:sha(code/n) if (code/n).is_file() else None for n in ['github_activity_overlay.py','build_github_activity.py','refresh_github_activity.py','native_pr_updates.py']}}
     fingerprint=signature(binding)
     return {'build':fingerprint!=state.get('github_overlay_signature'),'signature':fingerprint,
+        'repair_context':signature({k:binding[k] for k in ['baseline','cohort','code']}),
         'baseline':str(baseline),'incremental_root':str(raw),'end_exclusive':end,'completed_cycles':len(cycles)}
+
+
+
+def verified_previous_github_overlay(project,now):
+    """Validate sealed prior bytes. Collection completeness is a separate property."""
+    base=Path(project)/'data/full_scope';link=base/'github_activity_updated'
+    result={'valid':False,'reason':'missing_previous_overlay'}
+    try:
+        if not link.exists():return result
+        root=link.resolve();allowed=(base/'github_activity_update_runs').resolve()
+        if not root.is_relative_to(allowed):raise ValueError('overlay_outside_immutable_runs')
+        mp=root/'manifest.json';m=read(mp);q=read(root/'source_quality.json')
+        cohort=sha(Path(project)/'config/tools.study.json')
+        if (m.get('source')!=q.get('source') or m.get('source')!='github_direct_issues_pulls'
+                or m.get('registry_sha256')!=q.get('registry_sha256') or m.get('registry_sha256')!=cohort
+                or q.get('baseline_manifest_sha256')!=sha(base/'github_activity/manifest.json')):
+            raise ValueError('previous_overlay_identity_or_baseline_mismatch')
+        files=m.get('files',{})
+        if (not isinstance(files,dict) or len(files)>32 or
+                not {'source_quality.json','github_activity_weekly.csv','normalized_records.jsonl.gz'}<=set(files)):
+            raise ValueError('previous_overlay_required_files_missing')
+        for name,expected in files.items():
+            path=root/name
+            if (Path(name).is_absolute() or '..' in Path(name).parts or path.is_symlink()
+                    or not path.resolve().is_relative_to(root) or not path.is_file()
+                    or path.stat().st_size>512*1024**2 or not isinstance(expected,str)
+                    or len(expected)!=64 or sha(path)!=expected):
+                raise ValueError('previous_overlay_file_hash_or_containment_invalid')
+        generated=instant(q['built_at']);observed=instant(q['observed_at'])
+        if generated>now or observed>now:raise ValueError('previous_overlay_future_timestamp')
+        result.update(valid=True,reason='verified_sealed_previous_overlay',path=str(root),
+            manifest_sha256=sha(mp),last_generated_at=generated.isoformat(),source_as_of=observed.isoformat())
+    except (OSError,ValueError,KeyError,TypeError,AttributeError) as error:
+        result.update(valid=False,reason=str(error)[:240])
+    return result
+
+
+def scheduled_github_overlay_recipe(project,state,now):
+    """Coalesce derived copies only. Keep all raw capture and full signature intact."""
+    recipe=github_overlay_recipe(project,state,now)
+    if 'signature' not in recipe:
+        return {**recipe,'status':'awaiting_inputs','pending_signature':None}
+    previous=verified_previous_github_overlay(project,now)
+    recipe.update(previous_overlay=previous,materialization_interval_hours=24,
+        pending_signature=recipe['signature'],checked_at=now.isoformat())
+    if previous['valid'] and not recipe['build']:
+        return {**recipe,'build':False,'status':'unchanged','pending_signature':None}
+    retry=state.get('github_overlay_next_retry_at')
+    if retry and state.get('github_overlay_retry_context')==recipe['repair_context'] and instant(retry)>now:
+        return {**recipe,'build':False,'status':'backoff','next_eligible_at':retry}
+    if previous['valid']:
+        due=instant(previous['last_generated_at'])+GITHUB_OVERLAY_INTERVAL
+        if now<due:return {**recipe,'build':False,'status':'deferred_24h','next_eligible_at':due.isoformat()}
+    return {**recipe,'build':True,'status':'ready','reason':'changed_inputs_due' if previous['valid'] else 'bootstrap_or_invalid_prior'}
+
+
+def overlay_failure(state,recipe,now,error):
+    failures=int(state.get('github_overlay_failures',0))+1
+    retry=now+timedelta(minutes=min(360,15*2**min(failures-1,5)))
+    state.update(github_overlay_failures=failures,github_overlay_next_retry_at=retry.isoformat(),
+        github_overlay_retry_context=recipe['repair_context'])
+    state['github_overlay_materialization']={**recipe,'build':False,'status':'failed',
+        'last_attempt_finished_at':now.isoformat(),'next_eligible_at':retry.isoformat(),
+        'error':type(error).__name__+': '+str(error)[:300]}
 
 
 def plan(project,state,now,github_api=None):
@@ -156,7 +223,7 @@ def plan(project,state,now,github_api=None):
     built_at=state.get('rich_built_at') or quality.get('built_at')
     partial_due=not built_at or now-instant(built_at)>=timedelta(hours=6)
     build=bool(inventory) and current!=previous and (complete or partial_due)
-    overlay=github_overlay_recipe(project,state,now) if github_api is None else {'build':False,'reason':'explicit_source_override'}
+    overlay=scheduled_github_overlay_recipe(project,state,now) if github_api is None else {'build':False,'reason':'explicit_source_override'}
     checkpoint=checkpoint_signature(project,inputs)
     last_assembly=state.get('assembled_at')
     assembly_due=(not last_assembly or now-instant(last_assembly)>=timedelta(hours=1))
@@ -227,29 +294,41 @@ def execute(project,github_api=None):
             atomic_link(base/'download_dimensions',output)
             state.update(rich_signature=recipe['rich_signature'],rich_built_at=datetime.now(UTC).isoformat(),rich_output=str(output))
             save(state_path,state)
-        overlay=github_overlay_recipe(project,state,datetime.now(UTC)) if github_api is None else {'build':False}
+        overlay=scheduled_github_overlay_recipe(project,state,datetime.now(UTC)) if github_api is None else {'build':False}
+        state['github_overlay_materialization']=overlay
+        save(state_path,state)
         if overlay['build']:
-            output=base/'github_activity_update_runs'/(run+'-updated');output.parent.mkdir(parents=True,exist_ok=True)
-            command=[sys.executable,str(code/'github_activity_overlay.py'),'--baseline',overlay['baseline'],
-                '--incremental-root',overlay['incremental_root'],'--registry',str(project/'config/tools.study.json'),
-                '--output',str(output),'--end-exclusive',overlay['end_exclusive']]
-            env={**os.environ,'PYTHONPATH':str(project/'pipeline')+os.pathsep+str(code),'TMPDIR':str(data/'.test-tmp')}
-            (data/'.test-tmp').mkdir(exist_ok=True)
-            result=bounded(command,1200,output.parent/(run+'.log'),env)
-            if result:raise RuntimeError('GitHub update overlay failed; previous publication retained, exit '+str(result))
-            from assemble_full_scope import inspect_source
-            registry=read(project/'config/tools.study.json');ids={v['tool_id'] for v in registry['tools']}
-            frame,quality,_=inspect_source('github_api',output,sha(project/'config/tools.study.json'),ids)
-            q=read(output/'source_quality.json')
-            if frame is None or q.get('baseline_manifest_sha256')!=sha(Path(overlay['baseline'])/'manifest.json'):
-                raise ValueError('GitHub update overlay lacks verified features or its baseline changed')
-            # A concurrent public collector may append partial progress. Only a
-            # newly completed cycle changes this binding and prevents promotion.
-            current=github_overlay_recipe(project,state,datetime.now(UTC))
-            if current.get('signature')!=overlay['signature']:raise ValueError('Completed GitHub update inputs changed during build')
-            atomic_link(base/'github_activity_updated',output)
-            state.update(github_overlay_signature=overlay['signature'],github_overlay_output=str(output),github_overlay_built_at=datetime.now(UTC).isoformat())
-            save(state_path,state)
+            try:
+                output=base/'github_activity_update_runs'/(run+'-updated');output.parent.mkdir(parents=True,exist_ok=True)
+                command=[sys.executable,str(code/'github_activity_overlay.py'),'--baseline',overlay['baseline'],
+                    '--incremental-root',overlay['incremental_root'],'--registry',str(project/'config/tools.study.json'),
+                    '--output',str(output),'--end-exclusive',overlay['end_exclusive']]
+                env={**os.environ,'PYTHONPATH':str(project/'pipeline')+os.pathsep+str(code),'TMPDIR':str(data/'.test-tmp')}
+                (data/'.test-tmp').mkdir(exist_ok=True)
+                result=bounded(command,1200,output.parent/(run+'.log'),env)
+                if result:raise RuntimeError('GitHub update overlay failed; previous publication retained, exit '+str(result))
+                from assemble_full_scope import inspect_source
+                registry=read(project/'config/tools.study.json');ids={v['tool_id'] for v in registry['tools']}
+                frame,quality,_=inspect_source('github_api',output,sha(project/'config/tools.study.json'),ids)
+                q=read(output/'source_quality.json')
+                if frame is None or q.get('baseline_manifest_sha256')!=sha(Path(overlay['baseline'])/'manifest.json'):
+                    raise ValueError('GitHub update overlay lacks verified features or its baseline changed')
+                # A concurrent public collector may append partial progress. Only a
+                # newly completed cycle changes this binding and prevents promotion.
+                current=github_overlay_recipe(project,state,datetime.now(UTC))
+                if current.get('signature')!=overlay['signature']:raise ValueError('Completed GitHub update inputs changed during build')
+                atomic_link(base/'github_activity_updated',output)
+                state.update(github_overlay_signature=overlay['signature'],github_overlay_output=str(output),github_overlay_built_at=datetime.now(UTC).isoformat())
+                save(state_path,state)
+            except BaseException as error:
+                overlay_failure(state,overlay,datetime.now(UTC),error)
+                save(state_path,state)
+                raise
+            else:
+                for key in ['github_overlay_failures','github_overlay_next_retry_at','github_overlay_retry_context']:state.pop(key,None)
+                state['github_overlay_materialization']={**overlay,'build':False,'status':'published','pending_signature':None,
+                    'last_generated_at':state['github_overlay_built_at'],'source_as_of':q['observed_at']}
+                save(state_path,state)
         inputs=sources(project,github_api);checkpoint=checkpoint_signature(project,inputs)
         last=state.get('assembled_at');due=not last or datetime.now(UTC)-instant(last)>=timedelta(hours=1)
         if due and checkpoint!=state.get('spine_signature'):
@@ -259,7 +338,8 @@ def execute(project,github_api=None):
             state.update(spine_signature=checkpoint,assembled_at=datetime.now(UTC).isoformat(),spine_output=str(output))
         state.update(last_checked_at=datetime.now(UTC).isoformat(),paid_queries_enabled=False);save(state_path,state)
         return {'status':'checked','paid_queries_enabled':False,'spine_output':state.get('spine_output'),
-            'rich_output':state.get('rich_output'),'built_rich_features':recipe['build_rich_features']}
+            'rich_output':state.get('rich_output'),'built_rich_features':recipe['build_rich_features'],
+            'github_overlay_materialization':state.get('github_overlay_materialization')}
 
 
 def main():

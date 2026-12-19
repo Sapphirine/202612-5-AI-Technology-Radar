@@ -6,8 +6,9 @@ import fcntl, gzip, hashlib, json, re, sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from query_budget import ledger_budget_report,budget_status
 from source_quality import GH_COUNTS, GH_NUMERIC, POLICY_PATH, annotate_daily_quality, load_policy, validate_panel, raw_spot_checks
-ROOT = Path.home()/'6893'
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'duckdb'))
 
 def connect(**kwargs):
@@ -151,6 +152,7 @@ def build(args):
     data=args.data_dir.resolve(); out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     registry=json.loads(args.registry.read_text());tools={t['tool_id']:t for t in registry['tools']}
     asof=utc_naive(args.as_of or datetime.now(timezone.utc).isoformat())
+    config=json.loads((ROOT/'config/backfill.json').read_text())
     with (data/'.pilot-collection.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         with connect(read_only=True,data_dir=data) as con:
@@ -160,7 +162,8 @@ def build(args):
             columns=[col[0] for col in result.description];jobs=[dict(zip(columns,row)) for row in result.fetchall()]
             result=con.execute("SELECT j.job_id,j.tool_id,o.source,o.raw_path,o.sha256,o.observed_at FROM backfill.objects o JOIN backfill.jobs j USING(job_id) WHERE o.source IN ('pypi','gharchive','pypi_releases') AND j.state='done'")
             columns=[col[0] for col in result.description];objects=[dict(zip(columns,row)) for row in result.fetchall()]
-            budget=int(con.execute('SELECT coalesce(sum(reserved_bytes),0) FROM backfill.budget').fetchone()[0])
+            budget_report=ledger_budget_report(data,config,con)
+            budget=budget_report['reserved_and_known_billed_bytes']
     mapping={}
     for plan in {job['plan_sha'] for job in jobs}:
         p=data/'raw/backfill/registries'/plan/'tools.json'
@@ -247,8 +250,10 @@ def build(args):
             if re.search(r'(?<!\w)'+re.escape(alias)+r'(?!\w)',text,re.I):matches.append(alias)
         audit.append({'tool_id':tid,'id':r.get('id'),'title':r.get('title'),'published':r.get('published'),'updated':r.get('updated'),'observed_at':str(observed),'alias_matches':'; '.join(matches),'manual_review_required':True,'historical_feature_eligible':False})
     pd.DataFrame(audit,columns=['tool_id','id','title','published','updated','observed_at','alias_matches','manual_review_required','historical_feature_eligible']).to_csv(out/'research_candidates.csv',index=False)
-    config=json.loads((ROOT/'config/backfill.json').read_text())
-    status={'as_of':asof.isoformat()+'Z','cohort_size':len(tools),'registry_sha256':digest(args.registry),'weekly_rows':len(panel),'mature_rows':int(panel.coverage_complete.sum()),'prediction_rows':int(panel.prediction_eligible.sum()),'semantic_duplicates_removed':duplicate_count,'budget_reserved_bytes':budget,'conservative_query_cost_usd':round(budget/1024**4*config.get('query_price_usd_per_TiB',6.25),4),'query_budget_usd':config['query_budget_usd'],'raw_source_coverage':coverage_report,'research_candidates':len(audit),'research_historical_features_enabled':False,'target_definition':'log1p(median weekly downloads in t+2..t+9) - log1p(median t-7..t); first full week after 2-day lag; 8 full outcome weeks','source_vintage':'Retrospective event-time reconstruction, not a real-time vintage; currently visible release files and current cohort selection may omit deleted history.','download_measurement_break':'2026-08-24 PyPI metadata counting change; artifact-only filtering applied consistently, sensitivity required.','download_proxy':'Artifact requests, not unique users or retention.','gh_semantics':'Event counts, active event actors; PushEvents are not commit counts.','research_status':'Current revised metadata/candidate matches, unreviewed and ineligible for historical forecasts.','files':{'weekly_features.parquet':digest(out/'weekly_features.parquet')}}
+    status={'as_of':asof.isoformat()+'Z','cohort_size':len(tools),'registry_sha256':digest(args.registry),'weekly_rows':len(panel),'mature_rows':int(panel.coverage_complete.sum()),'prediction_rows':int(panel.prediction_eligible.sum()),'semantic_duplicates_removed':duplicate_count,'budget_reserved_bytes':budget,'conservative_query_cost_usd':round(budget_report['conservative_cost_usd_before_free_tier'],4),'query_budget_usd':config['query_budget_usd'],'raw_source_coverage':coverage_report,'research_candidates':len(audit),'research_historical_features_enabled':False,'target_definition':'log1p(median weekly downloads in t+2..t+9) - log1p(median t-7..t); first full week after 2-day lag; 8 full outcome weeks','source_vintage':'Retrospective event-time reconstruction, not a real-time vintage; currently visible release files and current cohort selection may omit deleted history.','download_measurement_break':'2026-08-24 PyPI metadata counting change; artifact-only filtering applied consistently, sensitivity required.','download_proxy':'Artifact requests, not unique users or retention.','gh_semantics':'Event counts, active event actors; PushEvents are not commit counts.','research_status':'Current revised metadata/candidate matches, unreviewed and ineligible for historical forecasts.','files':{'weekly_features.parquet':digest(out/'weekly_features.parquet')}}
+    status.update(budget_status(budget_report))
+    (out/'query_budget_evidence.json').write_text(json.dumps(budget_report,indent=2,default=str)+'\n')
+    status['files']['query_budget_evidence.json']=digest(out/'query_budget_evidence.json')
     status['superseded_observation_rows']=superseded_count
     quality_passed=checks['status']=='passed' and raw_checks['status']=='passed'
     (out/'source_quality.json').write_bytes(POLICY_PATH.read_bytes())

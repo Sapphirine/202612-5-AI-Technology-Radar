@@ -1,0 +1,3455 @@
+{
+  "dependency__dep_declaring_release_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 2656,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_declaring_release_count"
+  },
+  "dependency__dep_declaring_release_count_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 2611,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_declaring_release_count_4w"
+  },
+  "dependency__dep_ever_declaring_packages": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 2656,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_ever_declaring_packages"
+  },
+  "dependency__dep_ever_declaring_packages_change_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 2596,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_ever_declaring_packages_change_4w"
+  },
+  "dependency__dep_inbound_event_time_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "dependency",
+    "source_column": "dep_inbound_event_time_eligible"
+  },
+  "dependency__dep_inbound_history_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "dependency",
+    "source_column": "dep_inbound_history_complete"
+  },
+  "dependency__dep_latest_uploaded_release_declaring_packages": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 2656,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_latest_uploaded_release_declaring_packages"
+  },
+  "dependency__dep_latest_uploaded_release_declaring_packages_change_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 2596,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_latest_uploaded_release_declaring_packages_change_4w"
+  },
+  "dependency__dep_latest_uploaded_target_version": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6082,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_latest_uploaded_target_version"
+  },
+  "dependency__dep_new_declaring_packages": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 2656,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_new_declaring_packages"
+  },
+  "dependency__dep_new_declaring_packages_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 2611,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_new_declaring_packages_4w"
+  },
+  "dependency__dep_outbound_conditional_dependencies": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6082,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_outbound_conditional_dependencies"
+  },
+  "dependency__dep_outbound_event_time_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "dependency",
+    "source_column": "dep_outbound_event_time_eligible"
+  },
+  "dependency__dep_outbound_requirement_variants": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6082,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_outbound_requirement_variants"
+  },
+  "dependency__dep_outbound_unconditional_dependencies": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6082,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_outbound_unconditional_dependencies"
+  },
+  "dependency__dep_outbound_unique_dependencies": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6082,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_outbound_unique_dependencies"
+  },
+  "dependency__dep_unknown_target_artifacts": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "dep_unknown_target_artifacts"
+  },
+  "dependency__event_window_end_exclusive": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "event_window_end_exclusive"
+  },
+  "dependency__feature_cutoff": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "feature_cutoff"
+  },
+  "dependency__historical_primary_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "dependency",
+    "source_column": "historical_primary_eligible"
+  },
+  "dependency__historical_retrieval_vintage": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "historical_retrieval_vintage"
+  },
+  "dependency__measurement": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "measurement"
+  },
+  "dependency__observed_dep_declaring_release_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "observed_dep_declaring_release_count"
+  },
+  "dependency__observed_dep_declaring_release_count_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "observed_dep_declaring_release_count_4w"
+  },
+  "dependency__observed_dep_ever_declaring_packages": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "observed_dep_ever_declaring_packages"
+  },
+  "dependency__observed_dep_ever_declaring_packages_change_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 5970,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "observed_dep_ever_declaring_packages_change_4w"
+  },
+  "dependency__observed_dep_latest_uploaded_release_declaring_packages": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "observed_dep_latest_uploaded_release_declaring_packages"
+  },
+  "dependency__observed_dep_latest_uploaded_release_declaring_packages_change_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 5970,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "observed_dep_latest_uploaded_release_declaring_packages_change_4w"
+  },
+  "dependency__observed_dep_new_declaring_packages": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "observed_dep_new_declaring_packages"
+  },
+  "dependency__observed_dep_new_declaring_packages_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "observed_dep_new_declaring_packages_4w"
+  },
+  "dependency__observed_dep_outbound_conditional_dependencies": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6082,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "observed_dep_outbound_conditional_dependencies"
+  },
+  "dependency__observed_dep_outbound_requirement_variants": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6082,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "observed_dep_outbound_requirement_variants"
+  },
+  "dependency__observed_dep_outbound_unconditional_dependencies": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6082,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "observed_dep_outbound_unconditional_dependencies"
+  },
+  "dependency__observed_dep_outbound_unique_dependencies": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6082,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "observed_dep_outbound_unique_dependencies"
+  },
+  "dependency__package": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "package"
+  },
+  "dependency__record_present": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "record_present"
+  },
+  "dependency__source_collection_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "dependency",
+    "source_column": "source_collection_complete"
+  },
+  "dependency__source_history_end_exclusive": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "source_history_end_exclusive"
+  },
+  "dependency__source_history_start": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "dependency",
+    "source_column": "source_history_start"
+  },
+  "dependency__source_manifest_sha256": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "dependency",
+    "source_column": "source_manifest_sha256"
+  },
+  "dependency__source_observed_at": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6090,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "dependency",
+    "source_column": "source_observed_at"
+  },
+  "downloads__availability_lag_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "availability_lag_days"
+  },
+  "downloads__availability_lag_is_assumption": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "availability_lag_is_assumption"
+  },
+  "downloads__difference_from_frozen_primary": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "difference_from_frozen_primary"
+  },
+  "downloads__dl_artifact_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_artifact_distinct_known"
+  },
+  "downloads__dl_artifact_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_artifact_entropy"
+  },
+  "downloads__dl_artifact_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_artifact_top_known_share"
+  },
+  "downloads__dl_artifact_top_known_value": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_artifact_top_known_value"
+  },
+  "downloads__dl_artifact_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_artifact_unknown_share"
+  },
+  "downloads__dl_ci_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_ci_distinct_known"
+  },
+  "downloads__dl_ci_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_ci_entropy"
+  },
+  "downloads__dl_ci_reported_false_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_ci_reported_false_share"
+  },
+  "downloads__dl_ci_reported_true_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_ci_reported_true_share"
+  },
+  "downloads__dl_ci_reported_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_ci_reported_unknown_share"
+  },
+  "downloads__dl_ci_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 4410,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_ci_top_known_share"
+  },
+  "downloads__dl_ci_top_known_value": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 4410,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_ci_top_known_value"
+  },
+  "downloads__dl_ci_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_ci_unknown_share"
+  },
+  "downloads__dl_country_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_country_distinct_known"
+  },
+  "downloads__dl_country_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_country_entropy"
+  },
+  "downloads__dl_country_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_country_top_known_share"
+  },
+  "downloads__dl_country_top_known_value": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_country_top_known_value"
+  },
+  "downloads__dl_country_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_country_unknown_share"
+  },
+  "downloads__dl_excluded_request_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_excluded_request_share"
+  },
+  "downloads__dl_http_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_http_distinct_known"
+  },
+  "downloads__dl_http_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_http_entropy"
+  },
+  "downloads__dl_http_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 270,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_http_top_known_share"
+  },
+  "downloads__dl_http_top_known_value": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 270,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_http_top_known_value"
+  },
+  "downloads__dl_http_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_http_unknown_share"
+  },
+  "downloads__dl_implementation_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_implementation_distinct_known"
+  },
+  "downloads__dl_implementation_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_implementation_entropy"
+  },
+  "downloads__dl_implementation_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_implementation_top_known_share"
+  },
+  "downloads__dl_implementation_top_known_value": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_implementation_top_known_value"
+  },
+  "downloads__dl_implementation_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_implementation_unknown_share"
+  },
+  "downloads__dl_installer_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_installer_distinct_known"
+  },
+  "downloads__dl_installer_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_installer_entropy"
+  },
+  "downloads__dl_installer_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_installer_top_known_share"
+  },
+  "downloads__dl_installer_top_known_value": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_installer_top_known_value"
+  },
+  "downloads__dl_installer_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_installer_unknown_share"
+  },
+  "downloads__dl_os_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_os_distinct_known"
+  },
+  "downloads__dl_os_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_os_entropy"
+  },
+  "downloads__dl_os_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_os_top_known_share"
+  },
+  "downloads__dl_os_top_known_value": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_os_top_known_value"
+  },
+  "downloads__dl_os_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_os_unknown_share"
+  },
+  "downloads__dl_python_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_python_distinct_known"
+  },
+  "downloads__dl_python_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_python_entropy"
+  },
+  "downloads__dl_python_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_python_top_known_share"
+  },
+  "downloads__dl_python_top_known_value": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_python_top_known_value"
+  },
+  "downloads__dl_python_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_python_unknown_share"
+  },
+  "downloads__dl_recent_version_28d_share_lower_bound": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_recent_version_28d_share_lower_bound"
+  },
+  "downloads__dl_release_after_download_requests": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_release_after_download_requests"
+  },
+  "downloads__dl_release_date_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_release_date_known_share"
+  },
+  "downloads__dl_version_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_version_distinct_known"
+  },
+  "downloads__dl_version_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_version_entropy"
+  },
+  "downloads__dl_version_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_version_top_known_share"
+  },
+  "downloads__dl_version_top_known_value": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_version_top_known_value"
+  },
+  "downloads__dl_version_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "dl_version_unknown_share"
+  },
+  "downloads__download_coverage_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "downloads",
+    "source_column": "download_coverage_days"
+  },
+  "downloads__feature_cutoff": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "feature_cutoff"
+  },
+  "downloads__frozen_primary_downloads": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "frozen_primary_downloads"
+  },
+  "downloads__historical_primary_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "downloads",
+    "source_column": "historical_primary_eligible"
+  },
+  "downloads__mature_capture_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "mature_capture_days"
+  },
+  "downloads__observed_availability_lag_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_availability_lag_days"
+  },
+  "downloads__observed_difference_from_frozen_primary": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_difference_from_frozen_primary"
+  },
+  "downloads__observed_dl_artifact_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_artifact_distinct_known"
+  },
+  "downloads__observed_dl_artifact_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_artifact_entropy"
+  },
+  "downloads__observed_dl_artifact_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_artifact_top_known_share"
+  },
+  "downloads__observed_dl_artifact_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_artifact_unknown_share"
+  },
+  "downloads__observed_dl_ci_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_ci_distinct_known"
+  },
+  "downloads__observed_dl_ci_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_ci_entropy"
+  },
+  "downloads__observed_dl_ci_reported_false_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_ci_reported_false_share"
+  },
+  "downloads__observed_dl_ci_reported_true_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_ci_reported_true_share"
+  },
+  "downloads__observed_dl_ci_reported_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_ci_reported_unknown_share"
+  },
+  "downloads__observed_dl_ci_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 4410,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_ci_top_known_share"
+  },
+  "downloads__observed_dl_ci_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_ci_unknown_share"
+  },
+  "downloads__observed_dl_country_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_country_distinct_known"
+  },
+  "downloads__observed_dl_country_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_country_entropy"
+  },
+  "downloads__observed_dl_country_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_country_top_known_share"
+  },
+  "downloads__observed_dl_country_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_country_unknown_share"
+  },
+  "downloads__observed_dl_excluded_request_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_excluded_request_share"
+  },
+  "downloads__observed_dl_http_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_http_distinct_known"
+  },
+  "downloads__observed_dl_http_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_http_entropy"
+  },
+  "downloads__observed_dl_http_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 270,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_http_top_known_share"
+  },
+  "downloads__observed_dl_http_top_known_value": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 270,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_http_top_known_value"
+  },
+  "downloads__observed_dl_http_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_http_unknown_share"
+  },
+  "downloads__observed_dl_implementation_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_implementation_distinct_known"
+  },
+  "downloads__observed_dl_implementation_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_implementation_entropy"
+  },
+  "downloads__observed_dl_implementation_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_implementation_top_known_share"
+  },
+  "downloads__observed_dl_implementation_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_implementation_unknown_share"
+  },
+  "downloads__observed_dl_installer_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_installer_distinct_known"
+  },
+  "downloads__observed_dl_installer_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_installer_entropy"
+  },
+  "downloads__observed_dl_installer_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_installer_top_known_share"
+  },
+  "downloads__observed_dl_installer_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_installer_unknown_share"
+  },
+  "downloads__observed_dl_os_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_os_distinct_known"
+  },
+  "downloads__observed_dl_os_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_os_entropy"
+  },
+  "downloads__observed_dl_os_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_os_top_known_share"
+  },
+  "downloads__observed_dl_os_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_os_unknown_share"
+  },
+  "downloads__observed_dl_python_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_python_distinct_known"
+  },
+  "downloads__observed_dl_python_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_python_entropy"
+  },
+  "downloads__observed_dl_python_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_python_top_known_share"
+  },
+  "downloads__observed_dl_python_top_known_value": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_python_top_known_value"
+  },
+  "downloads__observed_dl_python_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_python_unknown_share"
+  },
+  "downloads__observed_dl_recent_version_28d_share_lower_bound": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_recent_version_28d_share_lower_bound"
+  },
+  "downloads__observed_dl_release_after_download_requests": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_release_after_download_requests"
+  },
+  "downloads__observed_dl_release_date_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_release_date_known_share"
+  },
+  "downloads__observed_dl_version_distinct_known": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_version_distinct_known"
+  },
+  "downloads__observed_dl_version_entropy": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_version_entropy"
+  },
+  "downloads__observed_dl_version_top_known_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_version_top_known_share"
+  },
+  "downloads__observed_dl_version_unknown_share": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_dl_version_unknown_share"
+  },
+  "downloads__observed_download_coverage_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "downloads",
+    "source_column": "observed_download_coverage_days"
+  },
+  "downloads__observed_frozen_primary_downloads": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_frozen_primary_downloads"
+  },
+  "downloads__observed_mature_capture_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_mature_capture_days"
+  },
+  "downloads__observed_query_coverage_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "downloads",
+    "source_column": "observed_query_coverage_days"
+  },
+  "downloads__observed_rich_dl_downloads": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_rich_dl_downloads"
+  },
+  "downloads__observed_rich_excluded_requests": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_rich_excluded_requests"
+  },
+  "downloads__observed_rich_logged_objects": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "observed_rich_logged_objects"
+  },
+  "downloads__primary_model_promoted": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "primary_model_promoted"
+  },
+  "downloads__query_coverage_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "downloads",
+    "source_column": "query_coverage_days"
+  },
+  "downloads__record_present": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "record_present"
+  },
+  "downloads__release_dates_available": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "release_dates_available"
+  },
+  "downloads__rich_dl_downloads": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "rich_dl_downloads"
+  },
+  "downloads__rich_excluded_requests": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "rich_excluded_requests"
+  },
+  "downloads__rich_logged_objects": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "rich_logged_objects"
+  },
+  "downloads__rich_week_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "downloads",
+    "source_column": "rich_week_complete"
+  },
+  "downloads__source_collection_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "downloads",
+    "source_column": "source_collection_complete"
+  },
+  "downloads__source_history_end_exclusive": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "source_history_end_exclusive"
+  },
+  "downloads__source_history_start": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "downloads",
+    "source_column": "source_history_start"
+  },
+  "downloads__source_manifest_sha256": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "downloads",
+    "source_column": "source_manifest_sha256"
+  },
+  "downloads__source_observed_at": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "downloads",
+    "source_column": "source_observed_at"
+  },
+  "exploratory__attention_adoption_gap": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 0,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "deferred_exploratory_score",
+    "source": "exploratory",
+    "source_column": "attention_adoption_gap"
+  },
+  "exploratory__gap_status": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "exploratory",
+    "source_column": "gap_status"
+  },
+  "feature_cutoff": {
+    "dtype": "datetime64[us, UTC]",
+    "role": "identity_or_time",
+    "source": "join_key"
+  },
+  "git__complete_utc_week": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "complete_utc_week"
+  },
+  "git__first_parent_coverage_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "first_parent_coverage_days"
+  },
+  "git__git_first_parent_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_author_count"
+  },
+  "git__git_first_parent_author_count_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_author_count_4w"
+  },
+  "git__git_first_parent_author_count_previous_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6058,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_author_count_previous_4w"
+  },
+  "git__git_first_parent_author_growth_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6058,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_author_growth_4w"
+  },
+  "git__git_first_parent_author_identity_missing_commits": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "git_first_parent_author_identity_missing_commits"
+  },
+  "git__git_first_parent_bot_author_commit_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_bot_author_commit_count"
+  },
+  "git__git_first_parent_bot_committer_commit_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_bot_committer_commit_count"
+  },
+  "git__git_first_parent_commit_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_commit_count"
+  },
+  "git__git_first_parent_commit_count_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_commit_count_4w"
+  },
+  "git__git_first_parent_commit_count_previous_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6058,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_commit_count_previous_4w"
+  },
+  "git__git_first_parent_commit_momentum_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6058,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_commit_momentum_4w"
+  },
+  "git__git_first_parent_committer_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_committer_count"
+  },
+  "git__git_first_parent_committer_count_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_committer_count_4w"
+  },
+  "git__git_first_parent_committer_count_previous_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6058,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_committer_count_previous_4w"
+  },
+  "git__git_first_parent_committer_growth_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6058,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_committer_growth_4w"
+  },
+  "git__git_first_parent_committer_identity_missing_commits": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "git_first_parent_committer_identity_missing_commits"
+  },
+  "git__git_first_parent_new_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_new_author_count"
+  },
+  "git__git_first_parent_new_author_count_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_new_author_count_4w"
+  },
+  "git__git_first_parent_new_committer_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_new_committer_count"
+  },
+  "git__git_first_parent_observed_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_observed_author_count"
+  },
+  "git__git_first_parent_observed_bot_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_observed_bot_author_count"
+  },
+  "git__git_first_parent_observed_committer_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_observed_committer_count"
+  },
+  "git__git_first_parent_observed_nonbot_heuristic_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_first_parent_observed_nonbot_heuristic_author_count"
+  },
+  "git__git_first_parent_rolling_4w_coverage_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "git_first_parent_rolling_4w_coverage_days"
+  },
+  "git__git_first_parent_rolling_previous_4w_coverage_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "git_first_parent_rolling_previous_4w_coverage_days"
+  },
+  "git__git_reachable_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_author_count"
+  },
+  "git__git_reachable_author_count_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_author_count_4w"
+  },
+  "git__git_reachable_author_count_previous_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6058,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_author_count_previous_4w"
+  },
+  "git__git_reachable_author_growth_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6058,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_author_growth_4w"
+  },
+  "git__git_reachable_author_identity_missing_commits": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "git_reachable_author_identity_missing_commits"
+  },
+  "git__git_reachable_bot_author_commit_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_bot_author_commit_count"
+  },
+  "git__git_reachable_bot_committer_commit_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_bot_committer_commit_count"
+  },
+  "git__git_reachable_commit_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_commit_count"
+  },
+  "git__git_reachable_commit_count_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_commit_count_4w"
+  },
+  "git__git_reachable_commit_count_previous_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6058,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_commit_count_previous_4w"
+  },
+  "git__git_reachable_commit_momentum_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6058,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_commit_momentum_4w"
+  },
+  "git__git_reachable_committer_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_committer_count"
+  },
+  "git__git_reachable_committer_count_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_committer_count_4w"
+  },
+  "git__git_reachable_committer_count_previous_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6058,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_committer_count_previous_4w"
+  },
+  "git__git_reachable_committer_growth_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6058,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_committer_growth_4w"
+  },
+  "git__git_reachable_committer_identity_missing_commits": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "git_reachable_committer_identity_missing_commits"
+  },
+  "git__git_reachable_new_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_new_author_count"
+  },
+  "git__git_reachable_new_author_count_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_new_author_count_4w"
+  },
+  "git__git_reachable_new_committer_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_new_committer_count"
+  },
+  "git__git_reachable_observed_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_observed_author_count"
+  },
+  "git__git_reachable_observed_bot_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_observed_bot_author_count"
+  },
+  "git__git_reachable_observed_committer_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_observed_committer_count"
+  },
+  "git__git_reachable_observed_nonbot_heuristic_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "git_reachable_observed_nonbot_heuristic_author_count"
+  },
+  "git__git_reachable_rolling_4w_coverage_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "git_reachable_rolling_4w_coverage_days"
+  },
+  "git__git_reachable_rolling_previous_4w_coverage_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "git_reachable_rolling_previous_4w_coverage_days"
+  },
+  "git__historical_primary_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "historical_primary_eligible"
+  },
+  "git__historical_public_availability": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "historical_public_availability"
+  },
+  "git__observed_at": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "observed_at"
+  },
+  "git__primary_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "primary_eligible"
+  },
+  "git__reachable_coverage_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "reachable_coverage_days"
+  },
+  "git__record_present": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "record_present"
+  },
+  "git__source_collection_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "source_collection_complete"
+  },
+  "git__source_history_end_exclusive": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "source_history_end_exclusive"
+  },
+  "git__source_history_start": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "source_history_start"
+  },
+  "git__source_manifest_sha256": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "source_manifest_sha256"
+  },
+  "git__source_observed_at": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "git",
+    "source_column": "source_observed_at"
+  },
+  "git__window_end_exclusive_utc": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "window_end_exclusive_utc"
+  },
+  "git__window_start_utc": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6060,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "git",
+    "source_column": "window_start_utc"
+  },
+  "github_api__availability_lag_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "availability_lag_days"
+  },
+  "github_api__availability_lag_is_assumption": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "availability_lag_is_assumption"
+  },
+  "github_api__coverage_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "coverage_complete"
+  },
+  "github_api__effective_window_end_exclusive": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "effective_window_end_exclusive"
+  },
+  "github_api__effective_window_start": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "effective_window_start"
+  },
+  "github_api__event_window_end_exclusive": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "event_window_end_exclusive"
+  },
+  "github_api__feature_cutoff": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "feature_cutoff"
+  },
+  "github_api__github_creation_authors": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 2956,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "github_creation_authors"
+  },
+  "github_api__github_creation_authors_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "github_creation_authors_complete"
+  },
+  "github_api__github_issue_creation_authors": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 5847,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "github_issue_creation_authors"
+  },
+  "github_api__github_issue_creation_authors_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "github_issue_creation_authors_complete"
+  },
+  "github_api__github_issue_last_reported_closed_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6103,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "github_issue_last_reported_closed_count"
+  },
+  "github_api__github_issue_last_reported_closed_count_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "github_issue_last_reported_closed_count_complete"
+  },
+  "github_api__github_issue_opened_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6103,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "github_issue_opened_count"
+  },
+  "github_api__github_issue_opened_count_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "github_issue_opened_count_complete"
+  },
+  "github_api__github_issue_unknown_creation_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 2956,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "github_issue_unknown_creation_author_count"
+  },
+  "github_api__github_pr_creation_authors": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 5893,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "github_pr_creation_authors"
+  },
+  "github_api__github_pr_creation_authors_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "github_pr_creation_authors_complete"
+  },
+  "github_api__github_pr_last_reported_closed_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6032,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "github_pr_last_reported_closed_count"
+  },
+  "github_api__github_pr_last_reported_closed_count_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "github_pr_last_reported_closed_count_complete"
+  },
+  "github_api__github_pr_merged_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6032,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "github_pr_merged_count"
+  },
+  "github_api__github_pr_merged_count_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "github_pr_merged_count_complete"
+  },
+  "github_api__github_pr_opened_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6032,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "github_pr_opened_count"
+  },
+  "github_api__github_pr_opened_count_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "github_pr_opened_count_complete"
+  },
+  "github_api__github_pr_unknown_creation_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 2956,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "github_pr_unknown_creation_author_count"
+  },
+  "github_api__historical_primary_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "historical_primary_eligible"
+  },
+  "github_api__historical_visibility_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "historical_visibility_complete"
+  },
+  "github_api__observed_partial_github_creation_authors": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "observed_partial_github_creation_authors"
+  },
+  "github_api__observed_partial_github_issue_creation_authors": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "observed_partial_github_issue_creation_authors"
+  },
+  "github_api__observed_partial_github_issue_last_reported_closed_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "observed_partial_github_issue_last_reported_closed_count"
+  },
+  "github_api__observed_partial_github_issue_opened_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "observed_partial_github_issue_opened_count"
+  },
+  "github_api__observed_partial_github_issue_unknown_creation_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "observed_partial_github_issue_unknown_creation_author_count"
+  },
+  "github_api__observed_partial_github_pr_creation_authors": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "observed_partial_github_pr_creation_authors"
+  },
+  "github_api__observed_partial_github_pr_last_reported_closed_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "observed_partial_github_pr_last_reported_closed_count"
+  },
+  "github_api__observed_partial_github_pr_merged_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "observed_partial_github_pr_merged_count"
+  },
+  "github_api__observed_partial_github_pr_opened_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "observed_partial_github_pr_opened_count"
+  },
+  "github_api__observed_partial_github_pr_unknown_creation_author_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "observed_partial_github_pr_unknown_creation_author_count"
+  },
+  "github_api__pr_creation_measurement_view": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "pr_creation_measurement_view"
+  },
+  "github_api__pr_last_closed_measurement_view": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "pr_last_closed_measurement_view"
+  },
+  "github_api__pr_merge_measurement_view": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "pr_merge_measurement_view"
+  },
+  "github_api__primary_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "primary_eligible"
+  },
+  "github_api__record_present": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "record_present"
+  },
+  "github_api__retrieval_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "retrieval_complete"
+  },
+  "github_api__source_collection_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "source_collection_complete"
+  },
+  "github_api__source_history_end_exclusive": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "source_history_end_exclusive"
+  },
+  "github_api__source_history_start": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "source_history_start"
+  },
+  "github_api__source_manifest_sha256": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "source_manifest_sha256"
+  },
+  "github_api__source_observed_at": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "source_observed_at"
+  },
+  "github_api__source_vintage": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "source_vintage"
+  },
+  "github_api__union_author_measurement_view": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "github_api",
+    "source_column": "union_author_measurement_view"
+  },
+  "github_api__week_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6120,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "github_api",
+    "source_column": "week_complete"
+  },
+  "primary__baseline_median_downloads": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 5930,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "baseline_median_downloads"
+  },
+  "primary__coverage_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "primary",
+    "source_column": "coverage_complete"
+  },
+  "primary__dl_coverage_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "primary",
+    "source_column": "dl_coverage_days"
+  },
+  "primary__dl_downloads": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_downloads"
+  },
+  "primary__dl_lag_0": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_lag_0"
+  },
+  "primary__dl_lag_1": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 6110,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_lag_1"
+  },
+  "primary__dl_lag_2": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 6080,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_lag_2"
+  },
+  "primary__dl_lag_3": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 6050,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_lag_3"
+  },
+  "primary__dl_lag_4": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 6020,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_lag_4"
+  },
+  "primary__dl_lag_5": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 5990,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_lag_5"
+  },
+  "primary__dl_lag_6": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 5960,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_lag_6"
+  },
+  "primary__dl_lag_7": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 5930,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_lag_7"
+  },
+  "primary__dl_log_change_1w": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 6110,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_log_change_1w"
+  },
+  "primary__dl_log_change_4w": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 6020,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_log_change_4w"
+  },
+  "primary__dl_log_change_8w": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 5900,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_log_change_8w"
+  },
+  "primary__dl_log_downloads": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_log_downloads"
+  },
+  "primary__dl_log_median_4w": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 6050,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "dl_log_median_4w"
+  },
+  "primary__download_label_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "primary",
+    "source_column": "download_label_eligible"
+  },
+  "primary__feature_cutoff": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "datetime64[us]",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "feature_cutoff"
+  },
+  "primary__future_median_downloads": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 5874,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "target_or_future_label_not_predictor",
+    "source": "primary",
+    "source_column": "future_median_downloads"
+  },
+  "primary__gh_active_actors": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 3720,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "gh_active_actors"
+  },
+  "primary__gh_capture_quality": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "gh_capture_quality"
+  },
+  "primary__gh_capture_validated": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "gh_capture_validated"
+  },
+  "primary__gh_coverage_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "primary",
+    "source_column": "gh_coverage_days"
+  },
+  "primary__gh_event_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 3720,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "gh_event_count"
+  },
+  "primary__gh_feature_coverage_days": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "primary",
+    "source_column": "gh_feature_coverage_days"
+  },
+  "primary__gh_issue_events": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 3720,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "gh_issue_events"
+  },
+  "primary__gh_log_events_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 3630,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "gh_log_events_4w"
+  },
+  "primary__gh_missing": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "primary",
+    "source_column": "gh_missing"
+  },
+  "primary__gh_pr_events": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 3720,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "gh_pr_events"
+  },
+  "primary__gh_primary_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "primary",
+    "source_column": "gh_primary_eligible"
+  },
+  "primary__gh_push_events": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 3720,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "gh_push_events"
+  },
+  "primary__gh_retrieval_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "primary",
+    "source_column": "gh_retrieval_complete"
+  },
+  "primary__gh_watch_events": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 3720,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "gh_watch_events"
+  },
+  "primary__label_available_at": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "datetime64[us]",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "target_or_future_label_not_predictor",
+    "source": "primary",
+    "source_column": "label_available_at"
+  },
+  "primary__observed_gh_active_actors": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6030,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "observed_gh_active_actors"
+  },
+  "primary__observed_gh_event_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6030,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "observed_gh_event_count"
+  },
+  "primary__observed_gh_issue_events": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6030,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "observed_gh_issue_events"
+  },
+  "primary__observed_gh_log_events_4w": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 5940,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "observed_gh_log_events_4w"
+  },
+  "primary__observed_gh_pr_events": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6030,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "observed_gh_pr_events"
+  },
+  "primary__observed_gh_push_events": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6030,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "observed_gh_push_events"
+  },
+  "primary__observed_gh_watch_events": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6030,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "observed_gh_watch_events"
+  },
+  "primary__outcome_end_exclusive": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "datetime64[us]",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "target_or_future_label_not_predictor",
+    "source": "primary",
+    "source_column": "outcome_end_exclusive"
+  },
+  "primary__outcome_start": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "datetime64[us]",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "target_or_future_label_not_predictor",
+    "source": "primary",
+    "source_column": "outcome_start"
+  },
+  "primary__prediction_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "primary",
+    "source_column": "prediction_eligible"
+  },
+  "primary__release_count": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 6140,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "release_count"
+  },
+  "primary__release_count_4w": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 6050,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "release_count_4w"
+  },
+  "primary__target_log_growth": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 5660,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "target_or_future_label_not_predictor",
+    "source": "primary",
+    "source_column": "target_log_growth"
+  },
+  "primary__target_sustained": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 5660,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "target_or_future_label_not_predictor",
+    "source": "primary",
+    "source_column": "target_sustained"
+  },
+  "primary__tool_age_weeks": {
+    "allowed_in_existing_primary_models": true,
+    "dtype": "float64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "primary",
+    "source_column": "tool_age_weeks"
+  },
+  "releases__effective_window_end_exclusive": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "effective_window_end_exclusive"
+  },
+  "releases__effective_window_start": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "effective_window_start"
+  },
+  "releases__event_window_end_exclusive": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "event_window_end_exclusive"
+  },
+  "releases__feature_cutoff": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "feature_cutoff"
+  },
+  "releases__github_repo_release_prerelease_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "github_repo_release_prerelease_count"
+  },
+  "releases__github_repo_release_prerelease_count_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "releases",
+    "source_column": "github_repo_release_prerelease_count_complete"
+  },
+  "releases__github_repo_release_published_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "github_repo_release_published_count"
+  },
+  "releases__github_repo_release_published_count_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "releases",
+    "source_column": "github_repo_release_published_count_complete"
+  },
+  "releases__github_repo_release_stable_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "github_repo_release_stable_count"
+  },
+  "releases__github_repo_release_stable_count_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "releases",
+    "source_column": "github_repo_release_stable_count_complete"
+  },
+  "releases__historical_primary_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "releases",
+    "source_column": "historical_primary_eligible"
+  },
+  "releases__measurement": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "measurement"
+  },
+  "releases__observed_partial_github_repo_release_prerelease_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "observed_partial_github_repo_release_prerelease_count"
+  },
+  "releases__observed_partial_github_repo_release_published_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "observed_partial_github_repo_release_published_count"
+  },
+  "releases__observed_partial_github_repo_release_stable_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "float64",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "observed_partial_github_repo_release_stable_count"
+  },
+  "releases__published_time_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "releases",
+    "source_column": "published_time_complete"
+  },
+  "releases__pypi_release_correspondence_verified": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "pypi_release_correspondence_verified"
+  },
+  "releases__record_present": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "record_present"
+  },
+  "releases__retrieval_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "releases",
+    "source_column": "retrieval_complete"
+  },
+  "releases__source_collection_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "releases",
+    "source_column": "source_collection_complete"
+  },
+  "releases__source_history_end_exclusive": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "source_history_end_exclusive"
+  },
+  "releases__source_history_start": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "releases",
+    "source_column": "source_history_start"
+  },
+  "releases__source_manifest_sha256": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "releases",
+    "source_column": "source_manifest_sha256"
+  },
+  "releases__source_observed_at": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "releases",
+    "source_column": "source_observed_at"
+  },
+  "releases__week_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "object",
+    "nonmissing_rows": 6000,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "releases",
+    "source_column": "week_complete"
+  },
+  "research__ambiguous_v1_candidate_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "ambiguous_v1_candidate_count"
+  },
+  "research__discovery_coverage_certified": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "research",
+    "source_column": "discovery_coverage_certified"
+  },
+  "research__feature_cutoff_utc": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "feature_cutoff_utc"
+  },
+  "research__historical_feature_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "research",
+    "source_column": "historical_feature_eligible"
+  },
+  "research__historical_primary_eligible": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "research",
+    "source_column": "historical_primary_eligible"
+  },
+  "research__no_strict_v1_match_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "no_strict_v1_match_count"
+  },
+  "research__observed_partial_ambiguous_v1_candidate_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "observed_partial_ambiguous_v1_candidate_count"
+  },
+  "research__observed_partial_no_strict_v1_match_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "observed_partial_no_strict_v1_match_count"
+  },
+  "research__observed_partial_strict_candidates_available_by_assumed_cutoff": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "observed_partial_strict_candidates_available_by_assumed_cutoff"
+  },
+  "research__observed_partial_strict_v1_candidate_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "observed_partial_strict_v1_candidate_count"
+  },
+  "research__record_present": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "record_present"
+  },
+  "research__relevance_precision_validated": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "relevance_precision_validated"
+  },
+  "research__seed_v1_retrieval_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "research",
+    "source_column": "seed_v1_retrieval_complete"
+  },
+  "research__source_collection_complete": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "bool",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "research",
+    "source_column": "source_collection_complete"
+  },
+  "research__source_history_end_exclusive": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "source_history_end_exclusive"
+  },
+  "research__source_history_start": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "source_history_start"
+  },
+  "research__source_manifest_sha256": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "research",
+    "source_column": "source_manifest_sha256"
+  },
+  "research__source_observed_at": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "str",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "quality_or_provenance",
+    "source": "research",
+    "source_column": "source_observed_at"
+  },
+  "research__strict_candidates_available_by_assumed_cutoff": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "strict_candidates_available_by_assumed_cutoff"
+  },
+  "research__strict_v1_candidate_count": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "strict_v1_candidate_count"
+  },
+  "research__unresolved_v1_seed_papers": {
+    "allowed_in_existing_primary_models": false,
+    "dtype": "int64",
+    "nonmissing_rows": 6150,
+    "null_meaning": "Unknown, ineligible, unavailable source, or required warmup; never imputed to zero by the assembler.",
+    "role": "observed_feature",
+    "source": "research",
+    "source_column": "unresolved_v1_seed_papers"
+  },
+  "tool_id": {
+    "dtype": "str",
+    "role": "identity_or_time",
+    "source": "join_key"
+  },
+  "week_start": {
+    "dtype": "datetime64[us, UTC]",
+    "role": "identity_or_time",
+    "source": "join_key"
+  }
+}

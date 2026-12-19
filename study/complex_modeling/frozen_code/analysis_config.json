@@ -1,0 +1,407 @@
+{
+  "analysis_type": "exploratory_retrospective_expanded_source_sensitivity",
+  "created_at": "2026-11-03T22:28:04.557111+00:00",
+  "input_manifest_sha256": "4fa151333f2588bbca84fdc0cfc1d1f43b81165dafd2ff770d41c9f90392b6df",
+  "study_code_sha256": "f541b51bd7fa81412d1a0871fc2808ea5e13161ee8ae761c99514a327be5c3ef",
+  "code_sha256": "29c3bbde0ff02e7d89911dd72d960224679d243032adc4c192ce04c651af4f5c",
+  "as_of": "2026-11-03T01:25:21.455306+00:00",
+  "seed": 6893,
+  "groups": {
+    "history": [
+      "dl_downloads",
+      "dl_lag_0",
+      "dl_lag_1",
+      "dl_lag_2",
+      "dl_lag_3",
+      "dl_lag_4",
+      "dl_lag_5",
+      "dl_lag_6",
+      "dl_lag_7",
+      "dl_log_change_1w",
+      "dl_log_change_4w",
+      "dl_log_change_8w",
+      "dl_log_downloads",
+      "dl_log_median_4w",
+      "tool_age_weeks"
+    ],
+    "base": [
+      "dl_downloads",
+      "dl_lag_0",
+      "dl_lag_1",
+      "dl_lag_2",
+      "dl_lag_3",
+      "dl_lag_4",
+      "dl_lag_5",
+      "dl_lag_6",
+      "dl_lag_7",
+      "dl_log_change_1w",
+      "dl_log_change_4w",
+      "dl_log_change_8w",
+      "dl_log_downloads",
+      "dl_log_median_4w",
+      "release_count",
+      "release_count_4w",
+      "tool_age_weeks"
+    ],
+    "composition": [
+      "dim__dl_version_top_known_share",
+      "dim__dl_version_entropy",
+      "dim__dl_version_distinct_known",
+      "dim__dl_python_entropy",
+      "dim__dl_python_top_known_share",
+      "dim__dl_os_entropy",
+      "dim__dl_os_top_known_share",
+      "dim__dl_country_entropy",
+      "dim__dl_country_top_known_share",
+      "dim__dl_country_distinct_known",
+      "dim__dl_installer_entropy",
+      "dim__dl_installer_top_known_share",
+      "dim__dl_artifact_top_known_share",
+      "dim__dl_recent_version_28d_share_lower_bound",
+      "dim__dl_version_top_known_share_change_4w",
+      "dim__dl_version_entropy_change_4w",
+      "dim__dl_python_entropy_change_4w",
+      "dim__dl_country_entropy_change_4w"
+    ],
+    "development": [
+      "dev__git_first_parent_commit_count_4w",
+      "dev__git_first_parent_commit_momentum_4w",
+      "dev__git_reachable_author_count_4w",
+      "dev__git_reachable_author_growth_4w",
+      "dev__git_reachable_new_author_count_4w",
+      "dev__github_issue_opened_count_logsum_4w",
+      "dev__github_issue_opened_count_momentum_4w",
+      "dev__github_pr_opened_count_logsum_4w",
+      "dev__github_pr_opened_count_momentum_4w",
+      "dev__github_pr_merged_count_logsum_4w",
+      "dev__github_pr_merged_count_momentum_4w"
+    ],
+    "outbound": [
+      "out__dep_outbound_unique_dependencies",
+      "out__dep_outbound_unique_dependencies_change_4w",
+      "out__dep_outbound_unconditional_dependencies",
+      "out__dep_outbound_unconditional_dependencies_change_4w",
+      "out__dep_outbound_conditional_dependencies",
+      "out__dep_outbound_conditional_dependencies_change_4w",
+      "out__dep_outbound_requirement_variants",
+      "out__dep_outbound_requirement_variants_change_4w"
+    ],
+    "inbound": [
+      "in__dep_new_declaring_packages_4w",
+      "in__dep_declaring_release_count_4w",
+      "in__dep_latest_uploaded_release_declaring_packages"
+    ]
+  },
+  "feature_provenance": {
+    "dl_downloads": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dl_lag_0": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dl_lag_1": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dl_lag_2": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dl_lag_3": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dl_lag_4": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dl_lag_5": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dl_lag_6": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dl_lag_7": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dl_log_change_1w": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dl_log_change_4w": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dl_log_change_8w": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dl_log_downloads": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dl_log_median_4w": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "release_count": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "release_count_4w": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "tool_age_weeks": {
+      "family": "primary",
+      "interpretation": "Frozen allowed download/release/age feature"
+    },
+    "dim__dl_version_top_known_share": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_version_entropy": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_version_distinct_known": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_python_entropy": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_python_top_known_share": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_os_entropy": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_os_top_known_share": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_country_entropy": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_country_top_known_share": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_country_distinct_known": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_installer_entropy": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_installer_top_known_share": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_artifact_top_known_share": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_recent_version_28d_share_lower_bound": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_version_top_known_share_change_4w": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_version_entropy_change_4w": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_python_entropy_change_4w": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dim__dl_country_entropy_change_4w": {
+      "family": "composition",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dev__git_first_parent_commit_count_4w": {
+      "family": "development",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dev__git_first_parent_commit_momentum_4w": {
+      "family": "development",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dev__git_reachable_author_count_4w": {
+      "family": "development",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dev__git_reachable_author_growth_4w": {
+      "family": "development",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dev__git_reachable_new_author_count_4w": {
+      "family": "development",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dev__github_issue_opened_count_logsum_4w": {
+      "family": "development",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dev__github_issue_opened_count_momentum_4w": {
+      "family": "development",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dev__github_pr_opened_count_logsum_4w": {
+      "family": "development",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dev__github_pr_opened_count_momentum_4w": {
+      "family": "development",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dev__github_pr_merged_count_logsum_4w": {
+      "family": "development",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "dev__github_pr_merged_count_momentum_4w": {
+      "family": "development",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "out__dep_outbound_unique_dependencies": {
+      "family": "outbound",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "out__dep_outbound_unique_dependencies_change_4w": {
+      "family": "outbound",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "out__dep_outbound_unconditional_dependencies": {
+      "family": "outbound",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "out__dep_outbound_unconditional_dependencies_change_4w": {
+      "family": "outbound",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "out__dep_outbound_conditional_dependencies": {
+      "family": "outbound",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "out__dep_outbound_conditional_dependencies_change_4w": {
+      "family": "outbound",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "out__dep_outbound_requirement_variants": {
+      "family": "outbound",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "out__dep_outbound_requirement_variants_change_4w": {
+      "family": "outbound",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "in__dep_new_declaring_packages_4w": {
+      "family": "inbound",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "in__dep_declaring_release_count_4w": {
+      "family": "inbound",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    },
+    "in__dep_latest_uploaded_release_declaring_packages": {
+      "family": "inbound",
+      "historical_public_availability": "not_certified",
+      "use": "exploratory_retrospective_only"
+    }
+  },
+  "fixed_before_new_results": true,
+  "tuning": "none; existing Ridge/HistGB settings",
+  "threads": 1,
+  "preprocessing": "Frozen primary-column imputation/indicators preserved; added source columns have no missingness indicators",
+  "composition_definition": "Entropy and top shares conditional on known categories; masked when reported fraction<50%",
+  "block_sensitivity_weeks": [
+    8,
+    13,
+    17
+  ],
+  "inbound_cohort_rule": "At least160/200 source-eligible calendar weeks; retrospective data-quality subset, not outcome-selected",
+  "inbound_cohort_tools": [
+    "accelerate",
+    "bentoml",
+    "datasets",
+    "diffusers",
+    "dvc",
+    "flax",
+    "langchain",
+    "llama-index",
+    "optuna",
+    "peft",
+    "sentence-transformers",
+    "trl",
+    "wandb"
+  ],
+  "source_requests": 0,
+  "source_mutations": false,
+  "model_promoted": false,
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "3.1.0"
+  },
+  "limits": [
+    "2026 outcomes previously examined; exploratory rather than untouched confirmatory test.",
+    "New source fields are retrospective event-time reconstructions with uncertified historical public availability.",
+    "Artifact requests do not identify unique users, retention or causal adoption.",
+    "Research candidates, stars, current deps.dev and invalid GH Archive are excluded from forecasting.",
+    "Provider quality/coverage flags are not numerical predictive features.",
+    "Inbound subset models have a separate matched training and evaluation cohort."
+  ]
+}

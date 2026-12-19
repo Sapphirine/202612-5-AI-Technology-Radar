@@ -1,0 +1,138 @@
+{
+  "selected_2025": "catboost_mae__context",
+  "selected_public_2025": "catboost_mae__mix",
+  "complete_learned_recipes": 24,
+  "models_with_references": 31,
+  "max_fits": 480,
+  "completed_fits": 480,
+  "evaluation_rows_each": 990,
+  "reference_2026_mae": 0.10735507448272916,
+  "empirical80pct_2026_rows": 990,
+  "empirical80pct_coverage": 0.7494949494949495,
+  "empirical80pct_mean_width": 0.27497524120657196,
+  "recipe_status": [
+    {
+      "recipe": "lightgbm_mae__history",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "lightgbm_mae__mix",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "lightgbm_mae__context",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "catboost_mae__history",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "catboost_mae__mix",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "catboost_mae__context",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "extra_trees__history",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "extra_trees__mix",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "extra_trees__context",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "random_forest__history",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "random_forest__mix",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "random_forest__context",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "rbf_svr__history",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "rbf_svr__mix",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "rbf_svr__context",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "mlp_small__history",
+      "status": "complete",
+      "warning_count": 19
+    },
+    {
+      "recipe": "mlp_small__mix",
+      "status": "complete",
+      "warning_count": 11
+    },
+    {
+      "recipe": "mlp_small__context",
+      "status": "complete",
+      "warning_count": 7
+    },
+    {
+      "recipe": "huber__history",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "huber__mix",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "huber__context",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "elastic_net__history",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "elastic_net__mix",
+      "status": "complete",
+      "warning_count": 0
+    },
+    {
+      "recipe": "elastic_net__context",
+      "status": "complete",
+      "warning_count": 0
+    }
+  ],
+  "prior_artifacts_mutated": false,
+  "no_fresh_holdout": true,
+  "model_promoted": false
+}

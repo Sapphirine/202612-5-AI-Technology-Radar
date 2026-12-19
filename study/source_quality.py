@@ -132,7 +132,8 @@ def raw_spot_checks(data, objects, tools, eligible, winners, latest, daily, week
     Check first/last weeks, annual midyear weeks and documented source-boundary
     weeks for every tool, including captured zeros. Check every eligible raw
     PyPI row's artifact/exclusion arithmetic and last-week distinct releases.
-    This is a bounded consistency check, never a GH capture-completeness claim.
+    Missing excluded GH observations may remain NULL diagnostics. Available raw
+    evidence is still checked; this never claims GH capture completeness.
     """
     import collections
     import gzip
@@ -159,8 +160,15 @@ def raw_spot_checks(data, objects, tools, eligible, winners, latest, daily, week
     decoded = {}
     def rows(job_id):
         if job_id not in decoded:
+            raw_body = body(job_id)
+            if raw_body.get('format') == 'rich_daily_totals_v1':
+                import sys
+                sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'pipeline'))
+                from rich_daily_totals import verify_derived
+                decoded[job_id] = verify_derived(Path(data), raw_body, eligible[job_id]['tools'])['rows']
+                return decoded[job_id]
             output = []
-            for response in body(job_id).get('responses', []):
+            for response in raw_body.get('responses', []):
                 response = response.get('response', {})
                 fields = response.get('schema', {}).get('fields', [])
                 for item in response.get('rows', []):
@@ -190,6 +198,7 @@ def raw_spot_checks(data, objects, tools, eligible, winners, latest, daily, week
     sample_days = {str((week + pd.Timedelta(days=k)).date()) for week in sample_weeks for k in range(7)}
     sample = daily[daily.date.isin(sample_days)]
     checked = collections.Counter()
+    excluded_source_skips = collections.Counter()
     for job_id, (_, obj) in chosen.items():
         if obj['source'] != 'pypi':
             continue
@@ -206,6 +215,9 @@ def raw_spot_checks(data, objects, tools, eligible, winners, latest, daily, week
         for source in ['pypi', 'gharchive']:
             job_id = winners.get((source, entry.tool_id, day))
             if not job_id:
+                if source == 'gharchive' and pd.isna(entry.observed_gh_event_count):
+                    excluded_source_skips['gharchive_missing_winning_job_tool_days'] += 1
+                    continue
                 errors.append('Missing sampled winning job:' + source + ':' + entry.tool_id + ':' + str(day))
                 continue
             values = [r for r in rows(job_id) if r.get('tool_id') == entry.tool_id and r.get('date') == entry.date]
@@ -261,11 +273,22 @@ def raw_spot_checks(data, objects, tools, eligible, winners, latest, daily, week
         if marker:
             raw_markers = [r for r in rows(marker[2]) if r.get('tool_id') == tid and r.get('date') == str(last_week.date())
                            and r.get('event_type') == '__all_types__' and r.get('action') == '__window_unique_actors__']
-            if len(raw_markers) != 1 or weekly_index.loc[(tid, last_week), 'observed_gh_active_actors'] != raw_markers[0].get('active_actors'):
+            actual_actors = weekly_index.loc[(tid, last_week), 'observed_gh_active_actors']
+            week_days = {str((last_week + pd.Timedelta(days=k)).date()) for k in range(7)}
+            captured = daily[daily.tool_id.eq(tid) & daily.date.isin(week_days)]
+            complete = (len(captured) == 7 and captured.date.nunique() == 7
+                        and captured.observed_gh_event_count.notna().all())
+            valid_marker = (len(raw_markers) == 1 and type(raw_markers[0].get('active_actors')) is int
+                            and raw_markers[0]['active_actors'] >= 0)
+            actor_matches = valid_marker and pd.notna(actual_actors) and actual_actors == raw_markers[0]['active_actors']
+            if not valid_marker or (complete and not actor_matches) or (not complete and pd.notna(actual_actors)):
                 errors.append('Raw weekly distinct captured actors mismatch:' + tid)
+            if not complete:
+                excluded_source_skips['gharchive_partial_actor_tool_weeks'] += 1
             checked['gh_actor_tool_weeks'] += 1
     return {'status': 'passed' if not errors else 'failed', 'errors': errors,
             'sample_week_starts': [str(v.date()) for v in sample_weeks],
             'checked': dict(checked), 'raw_objects_read': len(bodies),
+            'excluded_source_skips': dict(excluded_source_skips),
             'upstream_capture_validated': False,
             'scope': 'Independent retained HTTP-body consistency, not proof of source completeness.'}

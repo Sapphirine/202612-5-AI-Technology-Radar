@@ -1,1 +1,44 @@
-{"allow_paid_fallback": false, "enabled": true, "format_version": 1, "free_projects": [{"allocation_limit_bytes": 1099511627776, "baseline_evidence": {"path": "/home/ubuntu/6893/data/full_scope/free_quota/radar6893-free-20261103/baseline.json", "sha256": "69d6118c67b4fc8ae9b4016346e88d35b26d80fee29977f19cce290846f4fee7"}, "baseline_usage_bytes": 0, "billing_month": "2026-11", "project_id": "radar6893-free-20261103"}, {"allocation_limit_bytes": 1099511627776, "baseline_evidence": {"path": "/home/ubuntu/6893/data/full_scope/free_quota/radar6893-free2-20261103/baseline.json", "sha256": "9e1939814e613183911b7db06a5a0d1448fb767717b45438735337d0b102e010"}, "baseline_usage_bytes": 0, "billing_month": "2026-11", "project_id": "radar6893-free2-20261103"}], "legacy_projects": ["cs6893-cluster"], "sources": ["pypi_download_dimensions"]}
+{
+  "allow_paid_fallback": false,
+  "enabled": true,
+  "format_version": 1,
+  "free_projects": [
+    {
+      "allocation_limit_bytes": 1099511627776,
+      "baseline_evidence": {
+        "path": "/home/ubuntu/6893/data/full_scope/free_quota/radar6893-free-20261103/baseline.json",
+        "sha256": "69d6118c67b4fc8ae9b4016346e88d35b26d80fee29977f19cce290846f4fee7"
+      },
+      "baseline_usage_bytes": 0,
+      "billing_month": "2026-11",
+      "project_id": "radar6893-free-20261103"
+    },
+    {
+      "allocation_limit_bytes": 1099511627776,
+      "baseline_evidence": {
+        "path": "/home/ubuntu/6893/data/full_scope/free_quota/radar6893-free2-20261103/baseline.json",
+        "sha256": "9e1939814e613183911b7db06a5a0d1448fb767717b45438735337d0b102e010"
+      },
+      "baseline_usage_bytes": 0,
+      "billing_month": "2026-11",
+      "project_id": "radar6893-free2-20261103"
+    }
+  ],
+  "legacy_projects": [
+    "cs6893-cluster"
+  ],
+  "sources": [
+    "pypi_download_dimensions",
+    "pypi_immutable_distribution_metadata"
+  ],
+  "provider_free_usage_guard": {
+    "enabled": true,
+    "format_version": 1,
+    "projects": [
+      "radar6893-free2-20261103"
+    ],
+    "monthly_allocation_limit_bytes": 1099511627776
+  },
+  "derive_canonical_daily_totals": true,
+  "derive_canonical_query_started_after": "2026-11-16T00:00:00+00:00"
+}

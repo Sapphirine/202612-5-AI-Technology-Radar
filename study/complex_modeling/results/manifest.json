@@ -1,0 +1,17 @@
+{
+  "protocol_sha256": "731482f460970e3da8165b0148938ce5c3a3f5f0d087ed3a77fda8933977dd21",
+  "code_sha256": "b0ae6c6473c4972c8bb234ed72d11e1b2d51f342bb743fc894ec7e10d388d00d",
+  "files": {
+    "predictions.parquet": "6c8c2746547900a08177a55fafb19c026141a43c277860362986ca7ec0eb0121",
+    "chronological_empirical_intervals.csv": "223f62ed43ec9ddb362865e87f35d48c1c671da4e4aa9cb9ff56955e48891f84",
+    "selected_deployment_recipe.json": "8bef5d1103d73dc8d7da93c8b49ad3e62357c74ea7dd0f4e3cc11c2771e12fe9",
+    "summary.json": "b6d9ad49599d38d53193b19fbad7231262aa1da68c73c6d7b3a7bceebe335d22",
+    "selected_public_recipe.json": "44fa1b0d3c4d77db64ef9a0384f3f83445ca655051a0e9f4cb4f916d3e010de2",
+    "all_tool_category_errors.csv": "cbebaf4be6ee4d275b8ce7eef619a4970340e068672ea12cde19cafd8aafd91b",
+    "predictions.csv": "1ca1e954ecd201dff54c7a88021f81b495a4863d7f8ca1bc009818d3da7d102b",
+    "public_selection_matured_2025.csv": "fc4ab0bd9e67e60063ee9df32867c283e3d84ddbd1d049c61c7b26c4d0040429",
+    "paired_8_13_week_intervals.csv": "3eb34f7932ce96a3f324e4f0e241faa50386fc5a5fe82002b9a178219a4d2c7e",
+    "selection_matured_2025.csv": "f364ac8d78990819e39b13bd8fa26524e6986e0ca41c62675deacad95b2b4022",
+    "metrics.csv": "8a2b8d55d3bfb00dcd0978950f135063f1ff96076b6268c324353b433043c186"
+  }
+}

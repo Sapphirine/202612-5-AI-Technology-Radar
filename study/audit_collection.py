@@ -24,7 +24,7 @@ import uuid
 import zlib
 
 
-ROOT=Path.home()/'6893'
+ROOT=Path(__file__).resolve().parents[1]
 FINISHED={'done','reused','split','superseded'}
 
 
@@ -115,6 +115,7 @@ def interval_union(intervals,start,end):
 def audit(args):
     sys.path.insert(0,str(ROOT/'duckdb'));sys.path.insert(0,str(ROOT/'pipeline'))
     import backfill as b
+    import budget_evidence
     config_path=args.config.expanduser().resolve();config=read_json(config_path);config_sha=sha_file(config_path)
     data=Path(config['data_dir']).expanduser().resolve()
     registry_path=(args.registry or ROOT/config['tool_registry']).expanduser().resolve()
@@ -196,37 +197,60 @@ def audit(args):
             old_registry=retained_registry(job['plan_sha'])
             if not old_registry:raise ValueError('Raw object registry provenance is invalid')
             if obj['source'] in ('pypi','gharchive'):
-                request=metadata.get('request') or {};cap=int(request['maximum_bytes_billed'])
-                if not 0<cap<=int(config['max_bytes_per_query']):raise ValueError('Missing/invalid per-query bytes cap')
-                query_caps[job['job_id']].append(cap)
-                external=metadata.get('job_id')
-                if not external:raise ValueError('Completed query has no retained external job ID')
-                if not metadata.get('coverage',{}).get('query_completed'):raise ValueError('Saved aggregate does not attest query completion')
-                if not request.get('project') or not request.get('query_parameters'):raise ValueError('Query project/parameters were not retained')
-                source_tools=request.get('tools') or []
-                if {item.get('tool_id') for item in source_tools}!=set(old_registry):raise ValueError('Query tool cardinality differs from its frozen registry')
-                parameters={item['name']:item.get('parameterValue',{}) for item in request['query_parameters']}
-                if (parameters.get('start_date',{}).get('value')!=str(job['start_date'])
-                        or parameters.get('end_date',{}).get('value')!=str(job['end_date'])
-                        or json.loads(parameters.get('tool_map',{}).get('value','null'))!=source_tools):
-                    raise ValueError('Query parameter dates/tool map differ from retained metadata')
-                ledger=json.loads(b''.join(query_raw));returned_jobs=[]
-                for response in ledger.get('responses',[]):
-                    body=response.get('response',{})
-                    if body.get('jobReference',{}).get('jobId')==external and body.get('configuration',{}).get('query'):
-                        returned_jobs.append(body)
-                if not returned_jobs:raise ValueError('No returned BigQuery job configuration is retained in raw evidence')
-                for returned in returned_jobs:
-                    query=returned['configuration']['query']
-                    verify_returned_query(query,cap,request['query_parameters'])
-                stats=request.get('statistics') or {}
-                if 'totalBytesBilled' in stats:
-                    billed=int(stats['totalBytesBilled'])
-                    if not 0<=billed<=cap:raise ValueError('Known billed bytes exceed the query cap')
-                    known_billed[job['job_id']].append(billed)
-                    key=(request['project'],request.get('location','US'),external)
-                    if key in known_queries and known_queries[key]!=billed:raise ValueError('Same external query has inconsistent billed-byte evidence')
-                    known_queries[key]=billed
+                retained_body=json.loads(b''.join(query_raw))
+                if obj['source']=='pypi' and retained_body.get('format')=='rich_daily_totals_v1':
+                    from rich_daily_totals import verify_derived
+                    verified=verify_derived(data,retained_body,old_registry)
+                    source=retained_body['source']
+                    if metadata.get('request',{}).get('origin')!='derived_from_validated_joint_dimension_query' or metadata['request'].get('cost_already_accounted_in_rich_source') is not True:
+                        raise ValueError('Derived source metadata does not declare inherited cost provenance')
+                    if (str(job['start_date'])!=verified['manifest']['source_plan']['start'] or str(job['end_date'])!=verified['manifest']['source_plan']['end_exclusive']
+                            or cursor_counts.get((job['job_id'],int(obj['cursor'])),0)!=len(verified['rows'])):
+                        raise ValueError('Derived job date or normalized record count differs from original rich capture')
+                    # This aggregate inherits one original rich query charge.
+                    # Check its original cloud ledger row, never the local derived job.
+                    parent=source['cloud_job_id'];billed=verified['actual_billed_bytes']
+                    query_caps[parent].append(int(verified['manifest']['maximum_bytes_billed']))
+                    known_billed[parent].append(billed)
+                    parent_key=(source['execution_project'],'US',parent)
+                    if parent_key in known_queries and known_queries[parent_key]!=billed:
+                        raise ValueError('Inherited rich parent has inconsistent billed-byte evidence')
+                    known_queries[parent_key]=billed
+                    report.setdefault('verified_rich_derived_objects',[]).append({'job_id':job['job_id'],'object_id':identifier,'source_cloud_job_id':source['cloud_job_id'],
+                        'execution_project':source['execution_project'],'aggregate_rows':len(verified['rows']),'dimension_rows':verified['dimension_rows'],
+                        'cost_already_accounted_in_rich_source':True})
+                else:
+                    request=metadata.get('request') or {};cap=int(request['maximum_bytes_billed'])
+                    if not 0<cap<=int(config['max_bytes_per_query']):raise ValueError('Missing/invalid per-query bytes cap')
+                    query_caps[job['job_id']].append(cap)
+                    external=metadata.get('job_id')
+                    if not external:raise ValueError('Completed query has no retained external job ID')
+                    if not metadata.get('coverage',{}).get('query_completed'):raise ValueError('Saved aggregate does not attest query completion')
+                    if not request.get('project') or not request.get('query_parameters'):raise ValueError('Query project/parameters were not retained')
+                    source_tools=request.get('tools') or []
+                    if {item.get('tool_id') for item in source_tools}!=set(old_registry):raise ValueError('Query tool cardinality differs from its frozen registry')
+                    parameters={item['name']:item.get('parameterValue',{}) for item in request['query_parameters']}
+                    if (parameters.get('start_date',{}).get('value')!=str(job['start_date'])
+                            or parameters.get('end_date',{}).get('value')!=str(job['end_date'])
+                            or json.loads(parameters.get('tool_map',{}).get('value','null'))!=source_tools):
+                        raise ValueError('Query parameter dates/tool map differ from retained metadata')
+                    ledger=json.loads(b''.join(query_raw));returned_jobs=[]
+                    for response in ledger.get('responses',[]):
+                        body=response.get('response',{})
+                        if body.get('jobReference',{}).get('jobId')==external and body.get('configuration',{}).get('query'):
+                            returned_jobs.append(body)
+                    if not returned_jobs:raise ValueError('No returned BigQuery job configuration is retained in raw evidence')
+                    for returned in returned_jobs:
+                        query=returned['configuration']['query']
+                        verify_returned_query(query,cap,request['query_parameters'])
+                    stats=request.get('statistics') or {}
+                    if 'totalBytesBilled' in stats:
+                        billed=int(stats['totalBytesBilled'])
+                        if not 0<=billed<=cap:raise ValueError('Known billed bytes exceed the query cap')
+                        known_billed[job['job_id']].append(billed)
+                        key=(request['project'],request.get('location','US'),external)
+                        if key in known_queries and known_queries[key]!=billed:raise ValueError('Same external query has inconsistent billed-byte evidence')
+                        known_queries[key]=billed
             if len(report['errors'])==before:valid_objects.add(identifier)
         except (OSError,EOFError,ValueError,TypeError,KeyError,zlib.error) as problem:error('raw_integrity',problem,object_id=identifier,job_id=obj['job_id'],raw_path=obj['raw_path'])
     report['raw_objects_checked']=len(objects);report['raw_objects_verified']=len(valid_objects)
@@ -314,11 +338,23 @@ def audit(args):
     for identifier,caps in query_caps.items():
         required=max(known_billed[identifier]) if known_billed[identifier] else max(caps)
         if identifier not in budget_by_job or budget_by_job[identifier]<required:error('query_budget_history','Retained query has a missing/insufficient cumulative ledger entry',job_id=identifier,minimum_required_bytes=required)
-    reserved=sum(budget_by_job.values());cap=int(config['max_total_query_bytes'])
-    if any(value<0 for value in budget_by_job.values()) or reserved>cap:error('global_budget','Global query ledger is negative or exceeds the configured cumulative byte cap')
-    unique_known=sum(known_queries.values())
-    if reserved<unique_known:error('global_budget_history','Global ledger is below known unique retained-query billed bytes')
-    report['budget']={'limit_usd':config.get('query_budget_usd'),'configured_scan_byte_cap':cap,'global_ledger_entries':len(budget),'reserved_and_known_billed_bytes':reserved,'known_billed_bytes_unique_retained_queries':unique_known,'unique_retained_queries_with_billed_bytes':len(known_queries),'conservative_cost_usd_before_free_tier':reserved/1024**4*float(config.get('query_price_usd_per_TiB',6.25)),'is_invoice':False,'history_check':'Each retained completed query must retain a sufficient ledger row; no claim is made about charges outside retained evidence.'}
+    # Preserve every global reservation. Only independently verified, retained
+    # billing-disabled monthly sandbox evidence can leave the paid/unknown cap.
+    try:
+        classification=budget_evidence.classify_reservations(data,budget_by_job)
+        report['budget']=budget_evidence.budget_report(config,budget_by_job,known_queries,classification)
+    except (OSError,ValueError,TypeError,KeyError,OverflowError) as problem:
+        error('global_budget_evidence',problem)
+        reserved=sum(budget_by_job.values())
+        report['budget']={'limit_usd':config.get('query_budget_usd'),
+            'configured_scan_byte_cap':int(config['max_total_query_bytes']),
+            'global_ledger_entries':len(budget),'reserved_and_known_billed_bytes':reserved,
+            'paid_or_unknown_reserved_bytes':reserved,'provider_verified_free_reserved_bytes':0,
+            'known_billed_bytes_unique_retained_queries':sum(known_queries.values()),
+            'unique_retained_queries_with_billed_bytes':len(known_queries),
+            'is_invoice':False,'classification_status':'failed_closed',
+            'evidence_error':str(problem),
+            'history_check':'No ledger row was removed or reset. Invalid free evidence is an audit failure.'}
     report['global_backfill_counts']={'jobs':len(jobs),'objects':len(objects),'records_by_source':record_counts,'table_rows':table_counts}
     report['disk_free_bytes']=shutil.disk_usage(data).free
     report['disk_free_GiB']=round(report['disk_free_bytes']/1024**3,3)

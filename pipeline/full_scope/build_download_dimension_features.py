@@ -19,6 +19,7 @@ import tempfile
 import threading
 
 import pandas as pd
+from pypi_rich_plan import capture_kind, FINAL_CAPTURE, final_eligible_after, source_capture_time
 from download_split_coverage import SUPERSEDED, classify_split_parents
 
 
@@ -107,6 +108,7 @@ def collect_inputs(root, mapping, start, end):
         actual = {canonical(k):v for k,v in plan.get('package_to_tool',{}).items()}
         if actual != mapping: raise ValueError('Rich query cohort differs from frozen registry: '+str(path))
         validate_plan_parameters(plan,mapping)
+        kind = capture_kind(plan)
         fingerprint = hashlib.sha256(json.dumps({'query':plan['query'],'parameters':plan['query_parameters']},sort_keys=True).encode()).hexdigest()
         if fingerprint != plan.get('query_sha256'): raise ValueError('Rich query plan fingerprint changed')
         folder = path.parent; receipt_path = folder/'completion_receipt.json'; records = folder/'decoded_records.jsonl.gz'
@@ -122,6 +124,9 @@ def collect_inputs(root, mapping, start, end):
                 or sha(records) != receipt.get('output_sha256')):
             raise ValueError('Incomplete or changed rich query receipt: '+str(folder))
         observed = utc(receipt.get('observed_at'))
+        captured = source_capture_time(folder, plan, receipt)
+        if kind == FINAL_CAPTURE and (captured is None or captured < final_eligible_after(str(right))):
+            raise ValueError('Final rich capture was observed before its availability lag elapsed')
         if (folder/'manifest.json').exists():
             manifest = read(folder/'manifest.json')
             if (manifest.get('status') != 'complete' or manifest.get('query_sha256') != fingerprint
@@ -132,14 +137,24 @@ def collect_inputs(root, mapping, start, end):
         queries.append({'path':str(folder),'input_path':str(records.resolve()),'start':str(left),'end_exclusive':str(right),
                         'query_sha256':fingerprint,'receipt_sha256':sha(receipt_path),'input_sha256':receipt['output_sha256'],
                         'total_rows':receipt['total_rows'],'observed_at':observed.isoformat(),
-                        'cloud_job_id':receipt.get('cloud_job_id')})
+                        'source_captured_at':captured.isoformat() if captured is not None else None,
+                        'cloud_job_sha256':sha(folder/'cloud_job.json') if captured is not None else None,
+                        'cloud_job_id':receipt.get('cloud_job_id'),'capture_kind':kind})
     winners = {}
     for query in queries:
-        rank = (utc(query['observed_at']), query['query_sha256'],query['path'])
+        rank = (utc(query['source_captured_at']) if query['source_captured_at'] else datetime.min.replace(tzinfo=timezone.utc),
+                utc(query['observed_at']), query['query_sha256'],query['path'])
         for day in wanted.intersection(days(query['start'],query['end_exclusive'])):
             if day not in winners or rank > winners[day][0]: winners[day] = (rank,query['input_path'])
     winning_inputs = {day:item[1] for day,item in winners.items()}
     return queries, winning_inputs, classify_split_parents(pending, queries, winning_inputs)
+
+
+def mature_winner_days(queries, winners):
+    """Qualify capture time per day, not by the age of a retained query today."""
+    observed={query['input_path']:utc(query['source_captured_at']) for query in queries if query.get('source_captured_at')}
+    return {day for day,path in winners.items()
+        if path in observed and observed[path]>=final_eligible_after(str(day+timedelta(days=1)))}
 
 
 def validate_record(row, mapping, left, right):
@@ -196,7 +211,7 @@ def aggregate_daily(frame):
     return output
 
 
-def daily_grid(aggregate, mapping, winners, first_artifact, reference, start, end):
+def daily_grid(aggregate, mapping, winners, first_artifact, reference, start, end, mature_days=None):
     lookup={(r.tool_id,str(r.date)):r for r in aggregate.itertuples(index=False)}
     positive={str(day) for day,g in aggregate.groupby('date') if g.downloads.sum()>0} if not aggregate.empty else set()
     output=[]
@@ -216,7 +231,8 @@ def daily_grid(aggregate, mapping, winners, first_artifact, reference, start, en
                            'dimension_rows':int(getattr(item,'dimension_rows',0)),'query_retrieved':retrieved,
                            'cohort_day_observed':source_observed,'pre_visible_artifact':pre,'observation_status':status,
                            'frozen_primary_downloads':frozen,'difference_from_frozen_primary':delta,
-                           'frozen_reference_found':(tool,str(day)) in reference})
+                           'frozen_reference_found':(tool,str(day)) in reference,
+                           'capture_mature':bool(valid and (mature_days is None or day in mature_days))})
     return pd.DataFrame(output)
 
 
@@ -257,13 +273,15 @@ def week_features(grid, summaries, start, end):
     for (tool,week),group in frame.groupby(['tool_id','week_start']):
         beginning=date.fromisoformat(week)
         if beginning<date.fromisoformat(start) or beginning+timedelta(days=7)>date.fromisoformat(end):continue
-        complete=len(group)==7 and group.date.nunique()==7 and group.downloads.notna().all()
+        mature=bool(group.capture_mature.all()) if 'capture_mature' in group else True
+        complete=len(group)==7 and group.date.nunique()==7 and group.downloads.notna().all() and mature
         total=int(group.downloads.sum()) if complete else None
         frozen=int(group.frozen_primary_downloads.sum()) if len(group)==7 and group.frozen_primary_downloads.notna().all() else None
         row={'tool_id':tool,'week_start':week,'feature_cutoff':str(beginning+timedelta(days=9)),
              'rich_dl_downloads':total,'frozen_primary_downloads':frozen,
              'difference_from_frozen_primary':total-frozen if total is not None and frozen is not None else None,
              'download_coverage_days':int(group.downloads.notna().sum()),'query_coverage_days':int(group.query_retrieved.sum()),
+             'mature_capture_days':int(group.capture_mature.sum()) if 'capture_mature' in group else int(group.downloads.notna().sum()),
              'rich_week_complete':bool(complete),'availability_lag_days':2,'availability_lag_is_assumption':True,
              'primary_model_promoted':False}
         for dimension,prefix in DIMENSIONS.items():
@@ -516,7 +534,8 @@ def build(args):
             aggregated=backend.daily();rows_validated=backend.rows_validated
         else:
             frame,rows_validated=pandas_inputs(queries,winners,mapping,args.pandas_max_rows);aggregated=aggregate_daily(frame)
-        grid=daily_grid(aggregated,mapping,winners,first,reference,args.start,args.end_exclusive)
+        mature_days=mature_winner_days(queries,winners)
+        grid=daily_grid(aggregated,mapping,winners,first,reference,args.start,args.end_exclusive,mature_days=mature_days)
         release_binding=None
         if args.backend=='duckdb':
             summaries,composition_rows=backend.write_and_summarize(staging,grid)
@@ -556,6 +575,8 @@ def build(args):
                  'start':args.start,'end_exclusive':args.end_exclusive,'tool_count':len(mapping),'daily_rows':len(grid),
                  'weekly_rows':len(weekly),'complete_weekly_rows':int(weekly.rich_week_complete.sum()) if not weekly.empty else 0,
                  'requested_days':expected_days,'retrieved_query_days':query_days,'missing_query_days':missing_query_days,
+                 'mature_capture_query_days':len(mature_days),
+                 'provisional_capture_query_days':sorted(str(day) for day in set(winners)-mature_days),
                  'unobserved_cohort_tool_days_after_artifact':errors,'pre_artifact_tool_days':int(grid.pre_visible_artifact.sum()),
                  'pre_artifact_observed_artifact_requests':pre_artifact_requests,
                  'source_rows_validated':rows_validated,'composition_rows':composition_rows,'query_count':len(queries),
@@ -564,6 +585,7 @@ def build(args):
                  'winning_input_by_date':{str(k):v for k,v in sorted(winners.items())},
                  'queries':queries,'registry_sha256':sha(args.registry),'frozen_primary_manifest_sha256':primary_sha,
                  'code_sha256':{Path(__file__).name:sha(Path(__file__)),
+                                'pypi_rich_plan.py':sha(Path(__file__).with_name('pypi_rich_plan.py')),
                                 'download_split_coverage.py':sha(Path(__file__).with_name('download_split_coverage.py'))},
                  'runtime':{'python':platform.python_version(),'pandas':pd.__version__,'backend':args.backend,
                      'duckdb_resource_profile':{'memory_limit':args.memory_limit,'threads':getattr(args,'threads',1),
@@ -578,6 +600,7 @@ def build(args):
                            'Null and blank dimension values remain explicit unknown categories.',
                            'Version-release ages use provider upload dates only where available; recent-version share is a lower bound when dates are missing.',
                            'Differences from the frozen daily target are reported separately; the old data and predictions are not overwritten.',
+                           'Model-ready complete weeks require each retained daily capture after the two-day availability assumption. Recent provisional counts remain contextual.',
                            'A complete query interval does not establish that the platform captured every real download.']}
         (staging/'download_dimension_quality.json').write_text(json.dumps(quality,indent=2)+'\n')
         (staging/'tools.study.json').write_bytes(args.registry.read_bytes())

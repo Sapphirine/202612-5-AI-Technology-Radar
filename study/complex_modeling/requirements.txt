@@ -1,0 +1,12 @@
+# CPU refits with the November study versions. Replaying saved predictions
+# with reproduce.py uses only the Python standard library.
+numpy==2.4.6
+pandas==3.1.0
+pyarrow==26.0.0
+scipy==1.17.1
+scikit-learn==1.9.1
+threadpoolctl==3.7.0
+catboost==1.2.10
+lightgbm==4.7.0
+graphviz==0.21
+six==1.17.0

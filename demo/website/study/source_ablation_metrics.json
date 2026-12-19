@@ -1,0 +1,116 @@
+{
+  "profile": "validated_primary",
+  "analysis_type": "post_audit_corrective_sensitivity",
+  "comparison": "Within-estimator downloads versus downloads plus release signals; identical evaluation rows and fixed hyperparameters",
+  "interpretation": "negative MAE differences favor adding releases; this is descriptive post-audit sensitivity analysis",
+  "excluded_feature_groups": [
+    "gh",
+    "research"
+  ],
+  "results": [
+    {
+      "split": "holdout_2026",
+      "algorithm": "ridge",
+      "baseline_model": "ridge_dl",
+      "augmented_model": "ridge_dl_release",
+      "baseline_sources": [
+        "dl",
+        "controls"
+      ],
+      "augmented_sources": [
+        "dl",
+        "release",
+        "controls"
+      ],
+      "baseline_mae": 0.14758392167048004,
+      "augmented_mae": 0.14718525329350432,
+      "mae_difference": -0.00039866837697571933,
+      "relative_mae_change": -0.0027012995214061863,
+      "n_predictions": 1200,
+      "n_weeks": 40,
+      "mean_weekly_mae_difference": -0.00039866837697571066,
+      "ci_low": -0.0007958411286371641,
+      "ci_high": -0.00011515729571617366,
+      "ci_status": "computed",
+      "block_weeks": 8
+    },
+    {
+      "split": "validation_2025",
+      "algorithm": "ridge",
+      "baseline_model": "ridge_dl",
+      "augmented_model": "ridge_dl_release",
+      "baseline_sources": [
+        "dl",
+        "controls"
+      ],
+      "augmented_sources": [
+        "dl",
+        "release",
+        "controls"
+      ],
+      "baseline_mae": 0.11025543345328521,
+      "augmented_mae": 0.11015810728806577,
+      "mae_difference": -9.732616521944404e-05,
+      "relative_mae_change": -0.0008827335050175522,
+      "n_predictions": 1560,
+      "n_weeks": 52,
+      "mean_weekly_mae_difference": -9.732616521943657e-05,
+      "ci_low": -0.00045559409699737956,
+      "ci_high": 0.00012093575166069116,
+      "ci_status": "computed",
+      "block_weeks": 8
+    },
+    {
+      "split": "holdout_2026",
+      "algorithm": "histgb",
+      "baseline_model": "histgb_dl",
+      "augmented_model": "histgb_dl_release",
+      "baseline_sources": [
+        "dl",
+        "controls"
+      ],
+      "augmented_sources": [
+        "dl",
+        "release",
+        "controls"
+      ],
+      "baseline_mae": 0.12665989328420113,
+      "augmented_mae": 0.12727734678318844,
+      "mae_difference": 0.0006174534989873137,
+      "relative_mae_change": 0.004874893567152094,
+      "n_predictions": 1200,
+      "n_weeks": 40,
+      "mean_weekly_mae_difference": 0.0006174534989873005,
+      "ci_low": 0.0005169883110377384,
+      "ci_high": 0.001360562400731868,
+      "ci_status": "computed",
+      "block_weeks": 8
+    },
+    {
+      "split": "validation_2025",
+      "algorithm": "histgb",
+      "baseline_model": "histgb_dl",
+      "augmented_model": "histgb_dl_release",
+      "baseline_sources": [
+        "dl",
+        "controls"
+      ],
+      "augmented_sources": [
+        "dl",
+        "release",
+        "controls"
+      ],
+      "baseline_mae": 0.09861232337469152,
+      "augmented_mae": 0.09869744309067516,
+      "mae_difference": 8.511971598364199e-05,
+      "relative_mae_change": 0.0008631752408896354,
+      "n_predictions": 1560,
+      "n_weeks": 52,
+      "mean_weekly_mae_difference": 8.511971598366707e-05,
+      "ci_low": -0.0008673028885583724,
+      "ci_high": 0.0008099589934075685,
+      "ci_status": "computed",
+      "block_weeks": 8
+    }
+  ]
+}

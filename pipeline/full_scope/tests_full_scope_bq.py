@@ -412,7 +412,8 @@ class StreamingBudgetTests(unittest.TestCase):
             with self.subTest(value=value),self.assertRaisesRegex(ValueError,'billing enabled|ambiguous'):engine.verify_unbilled(client,'test-free-one')
         value={'projectId':'test-free-one','billingEnabled':False,'billingAccountName':''}
         session=types.SimpleNamespace(request=lambda *args,**kwargs:types.SimpleNamespace(status_code=200,content=json.dumps(value).encode()))
-        receipt=engine.verify_unbilled(types.SimpleNamespace(token=None,session=session),'test-free-one')
+        with patch.object(engine,'verify_job_visibility',return_value={'project_id':'test-free-one','response':{'permissions':['bigquery.jobs.listAll','bigquery.jobs.list']}}):
+            receipt=engine.verify_unbilled(types.SimpleNamespace(token=None,session=session),'test-free-one')
         self.assertEqual(receipt['response'],value);self.assertEqual(len(receipt['response_sha256']),64)
 
     def test_expired_month_and_billing_enabled_baseline_never_authorize_new_jobs(self):

@@ -1,48 +1,62 @@
 # AI Technology Radar
 
-We are building a data spine that connects arXiv, GitHub, and PyPI signals to study sustained growth in AI tools. The forecasting target is Python package download activity, which is a proxy for demand rather than a count of users.
+**Columbia EECS 6893 · Fall 2026 · Team 5**
 
-## Cluster setup
+Sanika Gumaste, Jingwen Chen and Zheli Chen
 
-Our Spark cluster runs on three Oracle Cloud VMs. **c0** (2 OCPUs, 12 GB RAM) hosts the master, driver, main worker, persistent DuckDB database, and private dashboard. **c1** and **c2** (1 GB RAM each) are small workers for distributed demos; normal study jobs run on c0.
+[Live dashboard](https://6893.imfinethanku.me/) · [Video walkthrough](https://youtu.be/NLIRGelosUo) · [Final report](deliverables/AI_Technology_Radar.pdf) · [Slides (PDF)](deliverables/AI_Technology_Radar_Final_Presentation.pdf) · [Slides (PowerPoint)](deliverables/AI_Technology_Radar_Final_Presentation.ppt)
 
-The repository's `duckdb/` folder contains setup, query, and verification scripts. Runtime data lives on c0. See the [connection guide](connection_guide.md) for SSH and dashboard access.
+Which AI Python libraries will see sustained download growth over the next eight weeks? We tracked **30 libraries** and tested whether research attention, development activity and dependencies improve forecasts beyond a package's own download history.
 
-## Data and collection
+## What we found
 
-The registry maps **30 AI tools** to their PyPI distributions and GitHub repositories. Collection covers January 2023 through completed available dates in 2026. See the [tool registry](config/tools.study.json) for package names and repository mappings.
+**The mix of download requests helped most.** Adding information about how packages were downloaded, such as the installer, Python version and operating system, reduced CatBoost's mean absolute error from **0.1120 to 0.1041**. Of the five tools it ranked highest each week, **128 of 165** went on to show sustained growth (77.6%). Additional research and development signals gave no consistent improvement.
 
-The validated snapshot published on **November 2, 2026 (New York time)** contains **42,060 tool-day rows**, **6,000 calendar tool-weeks**, and **5,480 mature download labels**. Its daily panel runs through November 2 UTC. The primary models use download history, release activity, and a package-age control; other sources have separate roles below.
+| Comparison | 2026 mean absolute error in log growth |
+| --- | ---: |
+| CatBoost with download history | 0.1120 |
+| CatBoost with request mix | **0.1041** |
+| CatBoost with request mix and additional context | 0.1073 |
+| CatBoost with request mix and the selected older-history score | 0.1060 |
+| Histogram gradient boosting with request mix | 0.1074 |
 
-The weekly panel aggregates the underlying records into one row per tool and week. The full collection also keeps source objects, artifact metadata and the richer daily download dimensions.
+We selected models using outcomes available by January 2026. The comparison covers 990 forecasts over 33 weeks in 2026. We had already examined that period, so these results are exploratory. In a [separate test on held-out libraries](study/complex_modeling/generalization-v1/results/metrics.csv), CatBoost scored 0.1094 against 0.1161 for histogram gradient boosting.
 
-### Source overview
+We measure the change in log median weekly requests over an eight-week forecast window compared with the previous eight weeks. Growth is sustained when at least six forecast weeks exceed 110% of the earlier median. Download counts measure requests and can include automation.
 
-| Source | Data retained | Use and status |
-| --- | --- | --- |
-| **PyPI artifact requests** | Daily totals plus version, artifact, Python, OS, installer, country and reported CI dimensions | Rich history is validated: **368,159,148** daily dimension records across all **1,402 UTC dates** through November 2, 2026, matching the frozen download totals exactly. Requests are not users. |
-| **PyPI releases** | Visible versions, earliest artifact uploads, filenames and digests | Primary release features; deleted history may be absent. |
-| **Immutable PyPI metadata** | **3,079,014** distinct metadata records, including artifact identities, requirements, extras and environment markers | Full history retrieved, with **73,866,993** parsed declaration edges. Conflicting claims and malformed requirements retain quality flags. |
-| **Direct GitHub releases** | **5,383** visible release objects across all 30 repositories, including tags, full notes, flags and embedded assets | Supplementary repository-wide publications; event dates use `published_at`, and correspondence to the selected PyPI package is unverified. |
-| **Git history and contributors** | Commits, parent links, author/committer dates and stable pseudonymous contributor IDs | All 30 repositories collected; retrospective development features remain separate from primary models. |
-| **Direct GitHub issues/PRs** | **528,085** native PRs and **140,565** true issues, with object records, event fields and pagination receipts | All 30 repositories retrieved. Independent API views and unavailable objects retain quality flags; deleted history and intermediate states remain unknown. |
-| **Direct GitHub stars** | API calendar-week counts and daily bins for surviving stars | All 30 histories retrieved. Removed stars and uncertified UTC boundaries limit interpretation. |
-| **arXiv first versions** | Metadata for **5,819 papers**, **6,924** tool–paper candidate pairs and review evidence | Version-specific retrieval is complete for the discovered set; relevance and discovery coverage still need review. |
-| **deps.dev** | Dated current selected-version requirements and resolved graphs | **29/30 tools** have complete observations; LangChain's provider gap stays explicit. Current graphs are not historical snapshots. |
-| **GH Archive** | Captured event-type counts and distinct actors | Capture diagnostics only; upstream gaps exclude these counts from primary models. |
+## Reproduce the results
 
-Git timestamps do not establish first public availability, and these sources do not repair missing GH Archive events. The [full data guide](full_scope_data.md) describes raw evidence, coverage and source constraints.
+From the repository root, **recompute Table 5** and the held-out scores from saved predictions with Python 3.11 or later. This uses only the standard library.
 
-### Storage and collection pipeline
+```sh
+python3 study/complex_modeling/reproduce.py
+```
 
-Compressed raw responses and checksum manifests are retained on **c0**. DuckDB stores collection records and job metadata; analysis exports include weekly CSV/Parquet datasets. The repository contains code, configuration, guides, and compact validation results. Runtime databases and raw datasets stay on the server.
+For the older-history analysis, model refits and dashboard, use Python 3.12 on macOS or Linux. The included data works offline after installation.
 
-The main worker dispatches resumable jobs every **15 minutes**. It adds newer completed UTC dates and rechecks the recent seven days once per daily cycle. Completed historical windows are reused. Six additional bounded workers handle rich exports, source refreshes and data-spine materialization. Their dispatch and refresh schedules are listed in the [backfill guide](backfill_guide.md#full-project-source-workers).
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python study/older_history/verify.py
+RADAR_OFFLINE_DEMO=1 python -m streamlit run dashboard/app.py --server.address=127.0.0.1
+```
 
-New rich-download queries now prefer two **unbilled BigQuery sandbox projects**, with paid fallback disabled. Existing jobs keep their original project and job ID. The cumulative BigQuery budget remains **$80**, with a **15 GiB free-space guard**. Fetching newer data does **not** automatically retrain models or publish a new dashboard forecasting snapshot; those are separate validated steps. See the [backfill guide](backfill_guide.md) for limits and progress checks.
+- [November 15 study](study/complex_modeling/README.md) includes the frozen panel, all eight learners, 480 monthly fits and 240 held-out fits. It also explains the rounding difference in the small MLP row of Table 5.
+- [Older-history study](study/older_history/README.md) includes the eligible pre-2023 records, transfer experiment and refit commands.
+- [Dashboard guide](dashboard/README.md) covers Radar, Tool explorer, Research evidence, Methods lab, Evaluation, Data spine and Monitoring. **Methods lab** shows the CatBoost study. **Radar** shows the model in the published release, which is histogram gradient boosting in the [saved demo](demo/README.md).
+- Run `./check_offline.sh` for the tests, study checks, transfer and all seven pages. Run `python -m unittest discover -s pipeline -p 'tests_budget_evidence.py'` for just the [38 budget checks](pipeline/tests_budget_evidence.py).
 
-## Project guides
+## Data and system
 
-- [Full project data](full_scope_data.md), [backfill and budget](backfill_guide.md), and [initial collection pilot](data_collection.md).
-- [Study results, source quality, and reproduction](study_guide.md).
-- [GitHub rebuild and comparison](study/GitHub_Rebuild_and_Sensitivity.md).
+The [weekly dataset](full_scope_data.md) joins PyPI, GitHub, arXiv and dependency data for the [30 tools](config/tools.study.json). The November benchmark covers **6,000 tool-weeks** from January 2023 to November 2026. The source collection includes 368 million daily request records grouped by download attributes and 74 million dependency declarations. Incomplete GH Archive counts stay out of the primary models. The repository includes compact research inputs and a filtered website export. Raw archives and the operational DuckDB database stay on c0.
+
+| Oracle Cloud VM | Role |
+| --- | --- |
+| **c0** · 2 OCPUs, 12 GB | Collects data every 15 minutes, runs DuckDB, hosts the Spark master and main worker, fits models and validates releases. |
+| **c1** · 1 GB | Shares the [weekly Spark aggregation](study/distributed_weekly.md) with c0 and checks it against the reference data. |
+| **c2** · 1 GB | Serves the public Streamlit dashboard over HTTPS through Nginx. |
+
+Every five minutes, c0 sends compact results to c2. The receiver checks file hashes and content before switching releases. A failed update leaves the last verified forecast online. Monitoring shows the last attempt, last successful publication and source freshness separately.
+
+[Collection and budget](backfill_guide.md) · [Study design](study_guide.md) · [Publication and recovery](radar/README.md) · [Website sync](web_deploy/README.md) · [Cluster access](connection_guide.md)

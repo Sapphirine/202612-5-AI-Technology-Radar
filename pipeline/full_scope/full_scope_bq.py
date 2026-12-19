@@ -27,6 +27,7 @@ import backfill
 import bigquery_sources
 from bigquery_sources import _Client, _canonical_parameters, SourceError
 from dependency_sources import decode_rows
+import free_sandbox_quota
 
 # This process only: jobs.getQueryResults returns up to 20 MB of internal
 # data, whose JSON representation can exceed the old 8 MiB response limit.
@@ -36,7 +37,8 @@ bigquery_sources.MAX_LEDGER_BYTES = 128 * 1024**2
 # Only this executor's ADC request; the extra read scope is used exclusively to
 # verify billing remains disabled before a new sandbox job is inserted.
 bigquery_sources.SCOPES = ['https://www.googleapis.com/auth/bigquery',
-                          'https://www.googleapis.com/auth/cloud-billing.readonly']
+                          'https://www.googleapis.com/auth/cloud-billing.readonly',
+                          'https://www.googleapis.com/auth/cloud-platform.read-only']
 
 
 def now(): return datetime.now(timezone.utc).isoformat()
@@ -107,6 +109,10 @@ def execution_policy(plan):
 
 def validate_free_projects(policy):
     if policy is None: return
+    if free_sandbox_quota.policy_projects(policy) is not None:
+        # The opt-in provider guard obtains current-month, complete usage and
+        # billing evidence rather than silently reusing a prior-month baseline.
+        return
     month = datetime.now(ZoneInfo('America/Los_Angeles')).strftime('%Y-%m')
     seen = set()
     for item in policy.get('free_projects', []):
@@ -198,7 +204,7 @@ def legacy_route(data, plan, manifest, out, config, policy, book, con):
     return None
 
 
-def select_route(data, plan, manifest, out, config, policy, cap=None, claim=False):
+def select_route(data, plan, manifest, out, config, policy, cap=None, claim=False, quota_client=None):
     """One lock binds allowance, logical identity and the existing global ledger.
 
     Registry-first persistence is conservative across a crash: an allowance can
@@ -216,12 +222,26 @@ def select_route(data, plan, manifest, out, config, policy, cap=None, claim=Fals
                 return existing
             validate_free_projects(policy)
             selected = None
-            for project in (policy or {}).get('free_projects', []):
-                used = sum(int(r.get('free_reserved_bytes', 0)) for r in book['routes'].values()
-                    if r.get('route_kind') == 'unbilled_sandbox' and r.get('execution_project') == project['project_id']
-                    and r.get('billing_month') == project['billing_month'])
-                if project['baseline_usage_bytes'] + used + (cap or 10*1024**2) <= project['allocation_limit_bytes']:
-                    selected = project; break
+            guard=free_sandbox_quota.policy_projects(policy)
+            provider_observation=None;provider_allowance=None
+            if guard is not None:
+                names,allocation=guard
+                quota_client=quota_client or _Client(None)
+                for project_id in names:
+                    observation=free_sandbox_quota.observe(quota_client,project_id,verify_unbilled)
+                    available=free_sandbox_quota.allowance(observation,book['routes'],allocation,cap or 10*1024**2)
+                    if available['fits']:
+                        selected={'project_id':project_id,'billing_month':observation['billing_month'],
+                            'allocation_limit_bytes':allocation,'baseline_usage_bytes':observation['provider_accounted_bytes']}
+                        provider_observation=observation;provider_allowance=available
+                        break
+            else:
+                for project in (policy or {}).get('free_projects', []):
+                    used = sum(int(r.get('free_reserved_bytes', 0)) for r in book['routes'].values()
+                        if r.get('route_kind') == 'unbilled_sandbox' and r.get('execution_project') == project['project_id']
+                        and r.get('billing_month') == project['billing_month'])
+                    if project['baseline_usage_bytes'] + used + (cap or 10*1024**2) <= project['allocation_limit_bytes']:
+                        selected = project; break
             if selected:
                 project = selected['project_id']; kind = 'unbilled_sandbox'
             elif policy and not policy['allow_paid_fallback']:
@@ -235,13 +255,20 @@ def select_route(data, plan, manifest, out, config, policy, cap=None, claim=Fals
             if kind != 'unbilled_sandbox' and not config.get('allow_billed_queries'):
                 raise ValueError('Billed queries disabled')
             used = int(con.execute('SELECT coalesce(sum(reserved_bytes),0) FROM backfill.budget').fetchone()[0])
-            if used + cap > int(config['max_total_query_bytes']):
+            if used + cap > int(config['max_total_query_bytes']) and provider_observation is None:
                 raise ValueError('Global cumulative scan-byte budget would be exceeded')
             item.update(maximum_bytes_billed=cap, state='reserved', created_at=now(),
                 origin_output_path=str(out.resolve()), original_query_sha256=plan['query_sha256'], source=plan['source'])
             if selected:
                 item.update(billing_month=selected['billing_month'], free_reserved_bytes=cap,
-                    baseline_evidence=selected['baseline_evidence'], baseline_usage_bytes=selected['baseline_usage_bytes'])
+                    baseline_usage_bytes=selected['baseline_usage_bytes'])
+                if provider_observation is not None:
+                    evidence=data/'full_scope/free_quota'/project/selected['billing_month']/('provider-usage-'+hashlib.sha256(encode(provider_observation).encode()).hexdigest()+'.json')
+                    evidence.parent.mkdir(parents=True,exist_ok=True);atomic(evidence,provider_observation)
+                    item.update(provider_usage_guard=free_sandbox_quota.VERSION,
+                        baseline_evidence={'path':str(evidence),'sha256':sha(evidence)},provider_allowance=provider_allowance,
+                        paid_cap_exemption='verified_billing_disabled_sandbox_monthly_allocation')
+                else:item['baseline_evidence']=selected['baseline_evidence']
             book['routes'][logical_query_id(plan)] = item
             atomic(path, book)
             con.execute('INSERT INTO backfill.budget VALUES (?,?,?)', [identifier, cap, datetime.now(timezone.utc)])
@@ -256,6 +283,25 @@ def update_route(data, plan, route, state):
         if stored.get('state') not in {'complete', 'cloud_job_failed'}:
             stored.update(state=state, updated_at=now())
         atomic(path, book)
+
+
+def verify_job_visibility(client,project):
+    url='https://cloudresourcemanager.googleapis.com/v1/projects/'+project+':testIamPermissions'
+    permissions=['bigquery.jobs.listAll','bigquery.jobs.list']
+    headers={'Accept':'application/json','Content-Type':'application/json'}
+    if client.token:
+        headers['Authorization']='Bearer '+client.token
+        request=urllib.request.Request(url,data=encode({'permissions':permissions}).encode(),headers=headers,method='POST')
+        with urllib.request.urlopen(request,timeout=20) as response:
+            body=response.read(1024**2+1);status=response.status
+    else:
+        response=client.session.request('POST',url,json={'permissions':permissions},headers=headers,timeout=20)
+        body,status=response.content,response.status_code
+    if status!=200 or len(body)>1024**2:raise ValueError('Cannot verify complete cross-user query visibility')
+    value=json.loads(body)
+    if not set(permissions).issubset(value.get('permissions',[])):
+        raise ValueError('Complete project query visibility requires bigquery.jobs.listAll and bigquery.jobs.list')
+    return {'project_id':project,'observed_at':now(),'response':value,'response_canonical_sha256':hashlib.sha256(encode(value).encode()).hexdigest()}
 
 
 def verify_unbilled(client, project):
@@ -276,7 +322,9 @@ def verify_unbilled(client, project):
             or value.get('billingAccountName')):
         raise ValueError('Free execution project has billing enabled or ambiguous billing association')
     return {'project_id': project, 'observed_at': now(), 'response': value,
-            'response_sha256': hashlib.sha256(body).hexdigest()}
+            'response_sha256': hashlib.sha256(body).hexdigest(),
+            'response_canonical_sha256':hashlib.sha256(encode(value).encode()).hexdigest(),
+            'complete_job_visibility':verify_job_visibility(client,project)}
 
 
 def match_job(job, plan, cap, cloud_id, project):
@@ -323,6 +371,10 @@ def _run_locked(plan_path, out, execute=False, max_seconds=600, page_size=1000):
     data = Path(config['data_dir']); out.mkdir(parents=True, exist_ok=True)
     if not (plan['query'].lstrip().upper().startswith(('SELECT ', 'WITH '))) or ';' in plan['query']:
         raise ValueError('Only one SELECT query is permitted')
+    if plan.get('source')=='pypi_download_dimensions':
+        from pypi_rich_plan import capture_kind,FINAL_CAPTURE,final_eligible_after
+        if capture_kind(plan)==FINAL_CAPTURE and datetime.now(timezone.utc)<final_eligible_after(plan['end_exclusive']):
+            raise ValueError('Settled rich capture is not eligible before the finalization delay')
     policy = execution_policy(plan)
     manifest_path = out / 'manifest.json'
     manifest = None
@@ -435,10 +487,21 @@ def _run_locked(plan_path, out, execute=False, max_seconds=600, page_size=1000):
             raise ValueError('Previously submitted job is missing; refuse a potentially duplicate paid query')
         if route['route_kind'] == 'unbilled_sandbox':
             validate_free_projects(policy)
-            if not policy or not any(p['project_id'] == project and p['billing_month'] == route['billing_month']
-                    for p in policy['free_projects']):
+            provider_guard=free_sandbox_quota.policy_projects(policy)
+            accepted=(provider_guard is not None and project in provider_guard[0]
+                and route['billing_month']==datetime.now(ZoneInfo('America/Los_Angeles')).strftime('%Y-%m'))
+            accepted=accepted or (provider_guard is None and policy and any(p['project_id'] == project and p['billing_month'] == route['billing_month']
+                    for p in policy['free_projects']))
+            if not accepted:
                 raise ValueError('Pinned free route no longer has a verified current-month allocation')
             atomic(out / 'billing_disabled_verification.json', verify_unbilled(client, project))
+            if provider_guard is not None:
+                observation=free_sandbox_quota.observe(client,project,verify_unbilled)
+                with project_lock(data):
+                    _,book=route_book(data)
+                    remaining=free_sandbox_quota.allowance(observation,book['routes'],provider_guard[1],0)
+                    if not remaining['fits']:raise ValueError('Current monthly free allocation is exhausted before submission')
+                    atomic(out/'pre_submission_free_usage.json',observation)
         elif not config.get('allow_billed_queries') or (policy and not policy['allow_paid_fallback']):
             raise ValueError('New paid submission disabled; existing job remains pinned')
         # A failed/unknown insert is retried with exactly the same cloud ID.
@@ -450,6 +513,8 @@ def _run_locked(plan_path, out, execute=False, max_seconds=600, page_size=1000):
             'query':{'query':plan['query'],'useLegacySql':False,'parameterMode':'NAMED',
                      'queryParameters':plan['query_parameters'],'maximumBytesBilled':str(cap)},
             'labels':{'project':'6893','source':'full-scope'}}}
+        if plan.get('use_query_cache') is False:
+            payload['configuration']['query']['useQueryCache']=False
         request('POST','/projects/'+project+'/jobs',payload=payload,allow_409=True)
         job=request('GET',job_path,params={'location':'US'})
     while True:

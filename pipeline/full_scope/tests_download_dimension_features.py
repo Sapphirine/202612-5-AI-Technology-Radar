@@ -1,7 +1,7 @@
 import argparse
 import copy
 import contextlib
-from datetime import date
+from datetime import date, datetime
 import gzip
 import hashlib
 import importlib.util
@@ -56,6 +56,11 @@ def query(root, name, start, end, rows, observed='2026-11-03T00:00:00Z'):
     receipt={'query_sha256':plan['query_sha256'],'job_complete':True,'all_pages_fetched':True,
              'total_rows':len(rows),'output_sha256':builder.sha(path),'observed_at':observed,'cloud_job_id':'fixture-'+name}
     (folder/'completion_receipt.json').write_text(json.dumps(receipt))
+    millis = str(int(datetime.fromisoformat(observed.replace('Z', '+00:00')).timestamp() * 1000))
+    (folder/'cloud_job.json').write_text(json.dumps({'jobReference': {'jobId': receipt['cloud_job_id']},
+        'configuration': {'query': {'query': plan['query'], 'queryParameters': parameters, 'useLegacySql': False}},
+        'statistics': {'creationTime': millis, 'startTime': millis, 'endTime': millis},
+        'status': {'state': 'DONE'}}))
     return folder
 
 

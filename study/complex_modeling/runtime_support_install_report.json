@@ -1,0 +1,36 @@
+{
+  "version": "1",
+  "pip_version": "26.2.2",
+  "install": [
+    {
+      "metadata": {
+        "name": "graphviz",
+        "version": "0.21"
+      },
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/91/4c/e0ce1ef95d4000ebc1c11801f9b944fa5910ecc15b5e351865763d8657f8/graphviz-0.21-py3-none-any.whl",
+        "archive_info": {
+          "hashes": {
+            "sha256": "54f33de9f4f911d7e84e4191749cac8cc5653f815b06738c54db9a15ab8b1e42"
+          }
+        }
+      }
+    },
+    {
+      "metadata": {
+        "name": "six",
+        "version": "1.17.0"
+      },
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+        "archive_info": {
+          "hashes": {
+            "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+          }
+        }
+      }
+    }
+  ],
+  "metadata_policy": "Names, versions, public URLs and exact wheel hashes only. No package descriptions or credentials.",
+  "source_sha256": "73dc40eb333035604e701ffe9f82fb834eb4c960b9d4678494b0eae5ae70a0db"
+}

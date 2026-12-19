@@ -1,0 +1,170 @@
+[
+  {
+    "month": "2025-01",
+    "training_cutoff": "2025-01-15T00:00:00+00:00",
+    "training_rows": 2690,
+    "training_weeks": 90,
+    "maximum_label_available_at": "2025-01-15T00:00:00+00:00",
+    "evaluation_rows": 120
+  },
+  {
+    "month": "2025-02",
+    "training_cutoff": "2025-02-12T00:00:00+00:00",
+    "training_rows": 2810,
+    "training_weeks": 94,
+    "maximum_label_available_at": "2025-02-12T00:00:00+00:00",
+    "evaluation_rows": 120
+  },
+  {
+    "month": "2025-03",
+    "training_cutoff": "2025-03-12T00:00:00+00:00",
+    "training_rows": 2930,
+    "training_weeks": 98,
+    "maximum_label_available_at": "2025-03-12T00:00:00+00:00",
+    "evaluation_rows": 150
+  },
+  {
+    "month": "2025-04",
+    "training_cutoff": "2025-04-16T00:00:00+00:00",
+    "training_rows": 3080,
+    "training_weeks": 103,
+    "maximum_label_available_at": "2025-04-16T00:00:00+00:00",
+    "evaluation_rows": 120
+  },
+  {
+    "month": "2025-05",
+    "training_cutoff": "2025-05-14T00:00:00+00:00",
+    "training_rows": 3200,
+    "training_weeks": 107,
+    "maximum_label_available_at": "2025-05-14T00:00:00+00:00",
+    "evaluation_rows": 120
+  },
+  {
+    "month": "2025-06",
+    "training_cutoff": "2025-06-11T00:00:00+00:00",
+    "training_rows": 3320,
+    "training_weeks": 111,
+    "maximum_label_available_at": "2025-06-11T00:00:00+00:00",
+    "evaluation_rows": 150
+  },
+  {
+    "month": "2025-07",
+    "training_cutoff": "2025-07-16T00:00:00+00:00",
+    "training_rows": 3470,
+    "training_weeks": 116,
+    "maximum_label_available_at": "2025-07-16T00:00:00+00:00",
+    "evaluation_rows": 120
+  },
+  {
+    "month": "2025-08",
+    "training_cutoff": "2025-08-13T00:00:00+00:00",
+    "training_rows": 3590,
+    "training_weeks": 120,
+    "maximum_label_available_at": "2025-08-13T00:00:00+00:00",
+    "evaluation_rows": 120
+  },
+  {
+    "month": "2025-09",
+    "training_cutoff": "2025-09-10T00:00:00+00:00",
+    "training_rows": 3710,
+    "training_weeks": 124,
+    "maximum_label_available_at": "2025-09-10T00:00:00+00:00",
+    "evaluation_rows": 150
+  },
+  {
+    "month": "2025-10",
+    "training_cutoff": "2025-10-15T00:00:00+00:00",
+    "training_rows": 3860,
+    "training_weeks": 129,
+    "maximum_label_available_at": "2025-10-15T00:00:00+00:00",
+    "evaluation_rows": 120
+  },
+  {
+    "month": "2025-11",
+    "training_cutoff": "2025-11-12T00:00:00+00:00",
+    "training_rows": 3980,
+    "training_weeks": 133,
+    "maximum_label_available_at": "2025-11-12T00:00:00+00:00",
+    "evaluation_rows": 120
+  },
+  {
+    "month": "2025-12",
+    "training_cutoff": "2025-12-10T00:00:00+00:00",
+    "training_rows": 4100,
+    "training_weeks": 137,
+    "maximum_label_available_at": "2025-12-10T00:00:00+00:00",
+    "evaluation_rows": 150
+  },
+  {
+    "month": "2026-01",
+    "training_cutoff": "2026-01-14T00:00:00+00:00",
+    "training_rows": 4250,
+    "training_weeks": 142,
+    "maximum_label_available_at": "2026-01-14T00:00:00+00:00",
+    "evaluation_rows": 120
+  },
+  {
+    "month": "2026-02",
+    "training_cutoff": "2026-02-11T00:00:00+00:00",
+    "training_rows": 4370,
+    "training_weeks": 146,
+    "maximum_label_available_at": "2026-02-11T00:00:00+00:00",
+    "evaluation_rows": 120
+  },
+  {
+    "month": "2026-03",
+    "training_cutoff": "2026-03-11T00:00:00+00:00",
+    "training_rows": 4490,
+    "training_weeks": 150,
+    "maximum_label_available_at": "2026-03-11T00:00:00+00:00",
+    "evaluation_rows": 150
+  },
+  {
+    "month": "2026-04",
+    "training_cutoff": "2026-04-15T00:00:00+00:00",
+    "training_rows": 4640,
+    "training_weeks": 155,
+    "maximum_label_available_at": "2026-04-15T00:00:00+00:00",
+    "evaluation_rows": 120
+  },
+  {
+    "month": "2026-05",
+    "training_cutoff": "2026-05-13T00:00:00+00:00",
+    "training_rows": 4760,
+    "training_weeks": 159,
+    "maximum_label_available_at": "2026-05-13T00:00:00+00:00",
+    "evaluation_rows": 120
+  },
+  {
+    "month": "2026-06",
+    "training_cutoff": "2026-06-10T00:00:00+00:00",
+    "training_rows": 4880,
+    "training_weeks": 163,
+    "maximum_label_available_at": "2026-06-10T00:00:00+00:00",
+    "evaluation_rows": 150
+  },
+  {
+    "month": "2026-07",
+    "training_cutoff": "2026-07-15T00:00:00+00:00",
+    "training_rows": 5030,
+    "training_weeks": 168,
+    "maximum_label_available_at": "2026-07-15T00:00:00+00:00",
+    "evaluation_rows": 120
+  },
+  {
+    "month": "2026-08",
+    "training_cutoff": "2026-08-12T00:00:00+00:00",
+    "training_rows": 5150,
+    "training_weeks": 172,
+    "maximum_label_available_at": "2026-08-12T00:00:00+00:00",
+    "evaluation_rows": 150
+  },
+  {
+    "month": "2026-09",
+    "training_cutoff": "2026-09-16T00:00:00+00:00",
+    "training_rows": 5300,
+    "training_weeks": 177,
+    "maximum_label_available_at": "2026-09-16T00:00:00+00:00",
+    "evaluation_rows": 120
+  }
+]

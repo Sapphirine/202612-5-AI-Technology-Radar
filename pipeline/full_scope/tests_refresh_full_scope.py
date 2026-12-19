@@ -17,7 +17,7 @@ class PublicRefresh(unittest.TestCase):
         self.expander=patch.object(module,'expand_source',side_effect=lambda source,*args:source).start()
         self.addCleanup(patch.stopall)
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
-        self.project=Path(self.temp.name)/'project';self.data=self.project/'data'
+        self.project=Path(self.temp.name).resolve()/'project';self.data=self.project/'data'
         (self.project/'config').mkdir(parents=True)
         self.registry=self.project/'config/tools.study.json'
         self.registry.write_text(json.dumps({'tools':[{'tool_id':str(i)} for i in range(30)]}))

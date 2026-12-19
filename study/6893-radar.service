@@ -7,7 +7,10 @@ Wants=network-online.target
 User=ubuntu
 WorkingDirectory=/home/ubuntu/6893/dashboard
 Environment=RADAR_STUDY_DIR=/home/ubuntu/6893/data/study/latest
-Environment=OMP_NUM_THREADS=2
+Environment=RADAR_BUNDLE_DIR=/home/ubuntu/6893/data/radar/latest
+Environment=RADAR_HEALTH_PATH=/home/ubuntu/6893/data/radar/health.json
+Environment=OMP_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
 ExecStart=/home/ubuntu/6893/.venv-duckdb/bin/python -m streamlit run /home/ubuntu/6893/dashboard/app.py --server.address=127.0.0.1 --server.port=8501 --browser.gatherUsageStats=false
 Restart=on-failure
 RestartSec=5

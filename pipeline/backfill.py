@@ -15,7 +15,7 @@ import sys
 import time
 import uuid
 
-ROOT = Path.home() / "6893"
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "duckdb"))
 sys.path.insert(0, str(ROOT / "pipeline"))
 from query import connect
@@ -260,6 +260,11 @@ def reserve(root,job,estimate,maximum):
 
 
 def save(root,job,result):
+    if job['source']=='pypi':
+        from coherent_core_delegation import enabled
+        origin=(result.get('metadata') or result.get('request_metadata') or {}).get('origin')
+        if enabled(ROOT/'config/full_scope_execution.json') and origin!='derived_from_validated_joint_dimension_query':
+            raise ValueError('Canonical PyPI writes are delegated to verified joint-dimension imports')
     raw=result.get("raw_bytes") or encode(result.get("rows",[])).encode()
     digest=hashlib.sha256(raw).hexdigest()
     relative=Path("raw/backfill")/job["source"]/job["job_id"]/(str(job["cursor"])+"-"+digest[:16]+".gz")
@@ -360,6 +365,10 @@ def main():
             if job is None:
                 break
             try:
+                from coherent_core_delegation import delegate
+                if delegate(sys.modules[__name__],root,job):
+                    print(encode({'source':'pypi','status':'coherent_source_delegated','job_id':job['job_id']}),flush=True)
+                    continue
                 if job["source"]=="arxiv":
                     result=fetch_arxiv_page(registry_by_id[job["tool_id"]]["arxiv_query"],job["start_date"],job["end_date"],cursor=job["cursor"],page_size=100)
                 elif job["source"]=="pypi_releases":

@@ -1,0 +1,81 @@
+{
+  "protocol_version": "postselection-heldout-group-v1",
+  "frozen_at": "2026-11-15T18:16:57.624042+00:00",
+  "parent_authorized_before_fits": true,
+  "groups": {
+    "group_1": [
+      "onnxruntime",
+      "lightgbm",
+      "wandb",
+      "catboost",
+      "sentence-transformers"
+    ],
+    "group_2": [
+      "gensim",
+      "flax",
+      "pytorch-lightning",
+      "bentoml",
+      "keras"
+    ],
+    "group_3": [
+      "datasets",
+      "transformers",
+      "dvc",
+      "mlflow",
+      "peft"
+    ],
+    "group_4": [
+      "llama-index",
+      "shap",
+      "optuna",
+      "scikit-learn",
+      "ray"
+    ],
+    "group_5": [
+      "diffusers",
+      "tensorflow",
+      "onnx",
+      "spacy",
+      "xgboost"
+    ],
+    "group_6": [
+      "jax",
+      "pytorch",
+      "accelerate",
+      "trl",
+      "langchain"
+    ]
+  },
+  "grouping": "SortSHA256(complex-generalization-v1|tool_id), consecutivegroups5; nooutcome-dependentassignment",
+  "registry_sha256": "f89567ca699597ce9cddc6ac52efa718c4a2310cf06078724f1e5655d6caaf4c",
+  "parent_protocol_sha256": "731482f460970e3da8165b0148938ce5c3a3f5f0d087ed3a77fda8933977dd21",
+  "factory_sha256": "7fd2041b758468d8dc257136f20e06dcdf268155615749b2c68ee3e37093a502",
+  "feature_view": "mix35 EXACTparentfeatures",
+  "algorithms": [
+    "catboost_mae",
+    "reference_histgb"
+  ],
+  "controls": [
+    "four_week_logchange_heuristic",
+    "zero_growth_persistence"
+  ],
+  "control_definitions": {
+    "four_week_logchange_heuristic": "prediction_log_growth=dl_log_change_4w, clipped at -log1p(past8median). Simplepersistenceofrecent4wchange, no fitted horizon multiplier.",
+    "zero_growth_persistence": "prediction_log_growth=0, futuremedian equals past8median"
+  },
+  "folds": "Same20frozenmonths; same2550keys/eval990in2026peralgorithm. Trainonlylabel_available<=fitcutoff, originbeforefirsttestweek and alloriginalprimaryquality/laggates, PLUS excludeALL5heldouttools. Test onlyheldoutgroupkeys. Fit imputer/scaler usingthattrainingpoolonly.",
+  "selection": "NOnewselection,tuning,groupchoiceorchanges toscientific/publicselectors. Publicfamilyalreadyselectedonfullcohort2025labels,includingtheseheldouttools; thisispost-selectionlearningtransferdiagnostic, notfullynestednew-toolmethodselection.",
+  "scope": "Existing30toolregistereduniverse, with observedpastfeaturesofheldouttools. Thisisnotfeaturelesscoldstart orproofoutsidecohort/survivorshipscope. All2026outcomespreviouslyseen.",
+  "resources": {
+    "max_fits": 240,
+    "threads": 1,
+    "max_rss_gib": 3,
+    "min_free_gib": 15,
+    "hard_wall_seconds": 900,
+    "max_perfit_seconds": 180
+  },
+  "inference": "Reportoverall/all6groups/all30tools, paired8/13timeblockCIs, no independentgroup/populationclaim. Fixedrecipefailures retained; nohyperparameterchanges.",
+  "data_provider_calls": 0,
+  "production_mutations": false,
+  "prior480artifacts_mutated": false
+}

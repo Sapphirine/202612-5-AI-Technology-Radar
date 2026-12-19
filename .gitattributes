@@ -1,0 +1,7 @@
+# Preserve published file hashes across platforms, including CSV and JSON.
+study/complex_modeling/** -text
+study/older_history/** -text
+demo/website/** -text
+*.pdf binary
+*.ppt binary
+demo/website/**/*.csv whitespace=cr-at-eol
